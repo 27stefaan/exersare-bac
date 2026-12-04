@@ -1,0 +1,9 @@
+{
+  "name": "exersare-bac-romana",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site de exersare pentru Bacalaureatul la română, cu corectare cu AI",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
