@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Exersare gratuită pentru Bacalaureatul la română: lecții pe înțeles, 95 de grile și 40 de subiecte complete (Subiectul I și al II-lea), cu barem, răspunsuri model și nota estimată. Cont opțional, fără email, fără cookie-uri.">
+<meta name="description" content="Exersare gratuită pentru Bacalaureatul la română: 11 lecții pe înțeles, 146 de grile și 44 de subiecte complete (Subiectul I și al II-lea), cu baremul pentru 2027, răspunsuri model și nota estimată. Cont opțional, fără cookie-uri.">
 <title>Exersare Bac Română</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas class="fundal" id="fundal" aria-hidden="true"></canvas>
 <a class="skip" href="#continut" id="skip">Sari la conținut</a>
 <div class="sprog" id="sprog" aria-hidden="true"></div>
 <header class="hero">
@@ -17,6 +18,7 @@
     <p class="brand"><i></i>Exersare la română</p>
     <div class="topright">
     <button class="accbtn" id="accbtn" type="button" aria-haspopup="dialog"><span class="acc-ic" id="accic" aria-hidden="true"></span><span class="lg" id="accname">Intră în cont</span></button>
+    <button class="modbtn" id="modbtn" type="button" aria-pressed="false" aria-label="Treci pe modul de noapte"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mz"><rect width="24" height="24" fill="#fff"/><circle class="mc" cx="17" cy="7" r="6" fill="#000"/></mask><circle cx="12" cy="12" r="5.5" mask="url(#mz)" fill="currentColor"/><path class="rays" d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
     <details class="aa" id="aa">
       <summary aria-label="Aspect text"><span class="aa-ic" aria-hidden="true">Aa</span><span class="lg">Aspect text</span></summary>
       <div class="aa-pop">
@@ -40,7 +42,8 @@
     <div class="herotext">
       <h1>Pregătește Bacul la română, <span class="hl">pas cu pas</span></h1>
       <p class="sub">Lecții pe înțeles, grile cu explicații și subiecte complete, cu barem și răspunsuri model. Gratuit, cu cont sau fără.</p>
-      <ul class="stats"><li><b data-count="7">7</b>lecții</li><li><b id="n-grile" data-count="95">95</b>de grile</li><li><b id="n-subiecte" data-count="40">40</b>de subiecte complete</li></ul>
+      <ul class="stats"><li><b id="n-lectii" data-count="11">11</b>lecții</li><li><b id="n-grile" data-count="146">146</b>de grile</li><li><b id="n-subiecte" data-count="44">44</b>de subiecte complete</li></ul>
+      <p class="bacz" id="bacz" hidden><span class="dgs" id="bacd" aria-hidden="true"></span><span class="bact" id="bact"></span></p>
       <div class="cta"><a class="btn light" href="#grila">Începe o grilă</a><a class="btn outline" href="#subiecte">Fă un subiect</a></div>
     </div>
     <svg class="art" viewBox="0 0 420 330" aria-hidden="true">
@@ -93,26 +96,31 @@
 <main id="main" tabindex="-1">
 
   <section id="v-invata" class="wrap" hidden>
-    <p class="lead">Lecții scurte, pe înțelesul tuturor. Citește lecția, apoi apasă butonul de sub ea și exersează grile din aceeași temă.</p>
+    <p class="lead">Lecții scurte, pe înțelesul tuturor. Citește lecția, apoi apasă butonul de sub ea și exersează grile din aceeași temă. Cercul de lângă fiecare lecție se umple cu fiecare grilă corectă din tema ei: la 10 răspunsuri corecte, lecția e terminată.</p>
     <nav class="lnav" aria-label="Lecții">
       <a href="#l-subiect1">Subiectul I: cele 5 cerințe</a>
       <a href="#l-argument">Textul argumentativ</a>
       <a href="#l-figuri">Figuri de stil</a>
       <a href="#l-poezie">Comentariul de poezie</a>
+      <a href="#l-versuri">Versificația</a>
+      <a href="#l-tema">Tema și titlul</a>
       <a href="#l-teatru">Teatru</a>
       <a href="#l-proza">Proză</a>
+      <a href="#l-perspectiva">Perspectiva narativă</a>
+      <a href="#l-personaj">Personajul</a>
       <a href="#l-orto">Ortografie</a>
     </nav>
     <div class="lessons">
       <article class="card lesson" id="l-subiect1">
         <h2>Subiectul I: cele 5 cerințe</h2>
         <p>Primești un text, de obicei despre o amintire sau o experiență, și 5 cerințe de câte 6 puncte. <b>Răspunsul se ia din text</b>, nu din ce știi tu. Scrie propoziții complete și reia cuvintele din cerință.</p>
+        <p><b>Cum se punctează (baremul pentru 2027):</b> la cerințele 1–4, 4 puncte sunt pe conținut, 1 punct pe răspunsul scris în enunț (o propoziție completă) și 1 punct pe exprimare, ortografie și punctuație. Deci nu răspunde niciodată cu un singur cuvânt.</p>
         <div class="scroll"><table class="stack"><thead><tr><th>Cerința</th><th>Ce faci</th><th>Cum începi</th></tr></thead><tbody>
-          <tr><td>Indică sensul din text</td><td>Dai un sinonim sau o explicație care se potrivește în context. Atenție la sensul figurat.</td><td>„Secvența «…» are sensul de «…».”</td></tr>
-          <tr><td>Menționează</td><td>O informație scurtă, din paragraful cerut.</td><td>„În primele zile, naratorul …”</td></tr>
-          <tr><td>Precizează două…</td><td>Exact două elemente, câte 3 puncte fiecare.</td><td>„Două … sunt: … și ….”</td></tr>
-          <tr><td>Explică</td><td>Ideea, apoi de ce, apoi dovada din text.</td><td>„Motivul este …, deoarece … Acest lucru reiese din …”</td></tr>
-          <tr><td>Prezintă în 30–50 de cuvinte</td><td>Numără cuvintele! Sub 30 sau peste 50 pierzi 2 puncte.</td><td>„Atitudinea … este una de … Acest lucru reiese din …”</td></tr>
+          <tr><td>Indică sensul din text</td><td>Pentru fiecare cuvânt sau secvență, un sinonim sau o explicație care se potrivește în context (2 p + 2 p). Atenție la sensul figurat.</td><td>„Cuvântul «…» are sensul de «…», iar secvența «…» înseamnă «…».”</td></tr>
+          <tr><td>Menționează</td><td>O informație scurtă și exactă, din locul cerut.</td><td>„Naratorul află detalii despre … de la …”</td></tr>
+          <tr><td>Precizează …, justificându-ți răspunsul</td><td>Două lucruri: ce se cere (o atitudine, o trăsătură, o stare) și o secvență din text care o dovedește (2 p + 2 p). Dacă cerința e „Precizează două …”, dai exact două elemente.</td><td>„O atitudine a naratorului este curiozitatea, după cum reiese din secvența «…».”</td></tr>
+          <tr><td>Explică</td><td>Motivul (2 p), apoi explicația, cu „deoarece” și dovada din text (2 p).</td><td>„Motivul este …, deoarece … Acest lucru reiese din …”</td></tr>
+          <tr><td>Prezintă în 30–50 de cuvinte</td><td>Numești ce se cere (2 p) și îl prezinți cu detalii din text (2 p). Numără cuvintele! În afara limitei pierzi 1 punct.</td><td>„Reacția celorlalți este una de … Acest lucru reiese din …”</td></tr>
         </tbody></table></div>
         <div class="go"><button class="btn ghost" data-go="Sensul din text">Exersează: sensul din text</button><button class="btn ghost" data-go="Cerințele de Bac">Exersează: cerințele de Bac</button></div>
       </article>
@@ -127,6 +135,8 @@
           <li><b>Concluzia.</b> „În concluzie, …”. Reiei opinia cu alte cuvinte.</li>
         </ol>
         <p class="ex"><b>Conectori care se punctează:</b> în primul rând, în al doilea rând, de asemenea, mai mult decât atât, de exemplu, deoarece, prin urmare, așadar, în concluzie.</p>
+        <p><b>Unde sunt cele mai multe puncte:</b> folosirea fragmentului într-un argument valorează 3 puncte, dar numai dacă explici ce arată el. Un citat copiat, fără explicație, ia doar 1 punct. Exemplul din experiența ta (ceva trăit, o carte, un film) ia 1 punct.</p>
+        <p><b>Și așezarea în pagină contează</b> (1 punct): scrie pe paragrafe, câte unul pentru opinie, pentru fiecare argument și pentru concluzie.</p>
         <p><b>Greșeli care costă:</b> „și da, și nu” în loc de o opinie clară; argumente spuse, dar neexplicate; un singur argument; sub 150 de cuvinte.</p>
         <div class="go"><button class="btn ghost" data-go="Cerințele de Bac">Exersează: cerințele de Bac</button></div>
       </article>
@@ -166,6 +176,44 @@
         <div class="go"><button class="btn ghost" data-go="Figuri de stil">Exersează: figuri de stil</button></div>
       </article>
 
+      <article class="card lesson" id="l-versuri">
+        <h2>Versificația: strofa, rima, măsura, ritmul</h2>
+        <p>Cerința poate fi: „Prezintă, în minimum 50 de cuvinte, două elemente de versificație din poezia de mai jos.” Alegi două dintre cele de mai jos, le numești și le arăți cu exemple din poezie.</p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Elementul</th><th>Ce este</th><th>Cum îl găsești</th></tr></thead><tbody>
+          <tr><td>Strofa</td><td>Un grup de versuri, despărțit de altele printr-un rând liber</td><td>Numeri versurile: 2 = distih, 3 = terțină, 4 = catren</td></tr>
+          <tr><td>Rima</td><td>Potrivirea sunetelor de la sfârșitul versurilor</td><td>Notezi cu aceeași literă versurile care rimează: aabb = împerecheată, abab = încrucișată, abba = îmbrățișată, aaaa = monorimă</td></tr>
+          <tr><td>Măsura</td><td>Numărul de silabe dintr-un vers</td><td>Desparți versul în silabe: „Pe-dea-lul-gol-bă-trâ-na-ca-să-ta-ce” are 11 silabe</td></tr>
+          <tr><td>Ritmul</td><td>Felul în care se repetă silabele accentuate și cele neaccentuate</td><td>Citești cu voce tare. Trohaic: accentuată + neaccentuată („PLOU-ă, PLOU-ă”). Iambic: neaccentuată + accentuată („pe DEA-lul GOL”)</td></tr>
+          <tr><td>Versul liber</td><td>Versuri de lungimi diferite, fără rimă și fără ritm regulat</td><td>Apare mai ales în poezia modernă. Versurile albe n-au rimă, dar au ritm și măsură</td></tr>
+        </tbody></table></div>
+        <p><b>Atenție la numărare:</b> două vocale unite prin cratimă („pe-o”, „și-n”) se rostesc într-o singură silabă.</p>
+        <p class="ex">„Poezia este alcătuită din trei catrene. Rima este încrucișată, ca în prima strofă: «tace» – «pace», «frunte» – «munte». În prima strofă, măsura este de 11 silabe, iar ritmul este iambic, fiindcă silabele accentuate vin din două în două: «pe DEA-lul GOL». Rima și ritmul regulat dau versurilor muzicalitate și susțin tonul melancolic al poeziei.”</p>
+        <div class="go"><button class="btn ghost" data-go="Versificație">Exersează: versificația</button></div>
+      </article>
+
+      <article class="card lesson" id="l-tema">
+        <h2>Tema, titlul, incipitul și finalul</h2>
+        <div class="scroll"><table class="stack"><thead><tr><th>Noțiunea</th><th>Ce este</th><th>Exemplu</th></tr></thead><tbody>
+          <tr><td>Tema</td><td>Subiectul general despre care e textul</td><td>natura, iubirea, copilăria, trecerea timpului, familia, singurătatea</td></tr>
+          <tr><td>Motivul</td><td>Un element care se repetă și susține tema</td><td>casa, drumul, luna, fereastra, ploaia</td></tr>
+          <tr><td>Ideea poetică</td><td>Ce transmite textul despre temă</td><td>„copilăria nu se mai poate întoarce”</td></tr>
+          <tr><td>Titlul</td><td>Prima „cheie” a textului: numește tema, un motiv, un personaj sau un loc</td><td>„Casa de pe deal” numește locul amintirilor</td></tr>
+          <tr><td>Incipitul</td><td>Începutul textului: fixează locul, timpul, personajele sau starea</td><td>„Pe dealul gol, bătrâna casă tace”</td></tr>
+          <tr><td>Finalul</td><td>Încheierea: închis (totul se lămurește) sau deschis (lasă loc de întrebări)</td><td>„Mă caută, mă strigă... în zadar.”</td></tr>
+        </tbody></table></div>
+        <p><b>„Prezintă tema poeziei, valorificând două secvențe”:</b></p>
+        <ol class="steps">
+          <li><b>Numește tema:</b> „Tema poeziei este copilăria pierdută.”</li>
+          <li><b>Prima secvență</b>, cu citat, și ce arată despre temă.</li>
+          <li><b>A doua secvență</b>, cu citat, și ce arată despre temă.</li>
+          <li><b>Legătura:</b> cum susțin cele două secvențe ideea poetică.</li>
+        </ol>
+        <p><b>„Semnificația titlului”:</b> spui ce numește titlul (tema, un motiv, un personaj, un loc), cum se leagă de text, cu un citat, și ce sugerează în plus (de exemplu, o metaforă sau o ironie). La fel faci și cu <b>finalul</b>: ce se întâmplă, cum închide textul, ce lasă de înțeles.</p>
+        <p><b>Simetria:</b> când finalul reia o imagine de la început, spui că textul are o construcție simetrică (incipit – final).</p>
+        <p class="ex">„Titlul «Casa de pe deal» numește locul copilăriei eului liric. Casa devine motivul central: «bătrâna casă tace» arată că locul a fost părăsit, iar copilăria «a rămas sub grindă». Astfel, titlul sugerează că un loc concret păstrează amintirile unei vârste care nu se mai întoarce.”</p>
+        <div class="go"><button class="btn ghost" data-go="Tema și titlul">Exersează: tema și titlul</button></div>
+      </article>
+
       <article class="card lesson" id="l-teatru">
         <h2>Teatru: rolul notațiilor autorului</h2>
         <p>Notațiile autorului (didascaliile sau indicațiile scenice) sunt textul din paranteză. Textul dramatic nu are narator, așa că ele spun ce nu spun replicile. Ele au trei roluri:</p>
@@ -179,15 +227,56 @@
       </article>
 
       <article class="card lesson" id="l-proza">
-        <h2>Proză: perspectiva narativă, descrierea, dialogul</h2>
-        <div class="scroll"><table class="stack"><thead><tr><th>Perspectiva</th><th>Cum o recunoști</th><th>Exemplu</th></tr></thead><tbody>
-          <tr><td>Obiectivă</td><td>Narator omniscient (știe tot, chiar și gândurile), persoana a III-a, nu se implică</td><td>„Ion știa că …”</td></tr>
-          <tr><td>Subiectivă</td><td>Narator-personaj, persoana I, povestește ce trăiește el</td><td>„Am deschis ușa …”</td></tr>
-        </tbody></table></div>
+        <h2>Proză: descrierea, dialogul, timpul și spațiul</h2>
+        <p><b>Modurile de expunere:</b> narațiunea relatează întâmplări, în ordinea lor; descrierea arată cum arată un loc, un obiect sau un personaj; dialogul redă ce spun personajele, cu linie de dialog; monologul interior redă gândurile unui personaj.</p>
         <p><b>Rolul descrierii:</b> fixează locul și timpul, creează atmosfera și sugerează trăsături ale personajului. Casa spune ceva despre cel care locuiește în ea.</p>
         <p><b>Rolul dialogului:</b> caracterizează personajele prin ce spun și cum vorbesc și dă viață și ritm acțiunii.</p>
-        <p class="ex">„În fragment, perspectiva narativă este obiectivă. Naratorul este omniscient și relatează la persoana a III-a («…»). El cunoaște și gândurile personajelor («…») …”</p>
-        <div class="go"><button class="btn ghost" data-go="Perspectiva narativă">Exersează: proză</button></div>
+        <p><b>Timpul și spațiul:</b> cauți indiciile de timp („într-o dimineață”, „toamna”, „acum opt ani”) și de loc („pe prispă”, „la oraș”). Spui ce rol au: fixează cadrul, fac întâmplarea credibilă și creează atmosfera. Un spațiu închis (o cameră strâmtă) poate sugera izolarea, iar un drum, schimbarea.</p>
+        <p class="ex">„În fragment, descrierea fixează locul acțiunii: casa este «mică, cu ferestre albastre și un pridvor de lemn». Epitetele și imaginile vizuale creează o atmosferă liniștită, iar casa modestă sugerează viața simplă a personajelor.”</p>
+        <p>Despre cine povestește și cum, vezi lecția <a href="#l-perspectiva">Perspectiva narativă</a>.</p>
+        <div class="go"><button class="btn ghost" data-go="Proză">Exersează: proză</button></div>
+      </article>
+
+      <article class="card lesson" id="l-perspectiva">
+        <h2>Perspectiva narativă pe larg</h2>
+        <p>Cerința: „Prezintă, în minimum 50 de cuvinte, perspectiva narativă din fragmentul de mai jos.” În baremul pentru 2027 primești <b>2 puncte</b> dacă numești corect tipul perspectivei (obiectivă sau subiectivă) și <b>4 puncte</b> dacă o prezinți cu exemple din text. Alte 4 puncte sunt pe redactare.</p>
+        <div class="scroll"><table class="stack"><thead><tr><th></th><th>Perspectiva obiectivă</th><th>Perspectiva subiectivă</th></tr></thead><tbody>
+          <tr><td>Persoana</td><td>a III-a („el știa”, „ea plecă”)</td><td>I („am văzut”, „mă temeam”)</td></tr>
+          <tr><td>Naratorul</td><td>omniscient (știe tot, chiar și gândurile personajelor) și omniprezent (urmărește personaje aflate în locuri diferite)</td><td>narator-personaj (își spune propria poveste) sau narator-martor (povestește ce a văzut la alții)</td></tr>
+          <tr><td>Ce știe</td><td>mai mult decât oricare personaj: viziunea „din spate”</td><td>cât știe și personajul: viziunea „împreună cu”</td></tr>
+          <tr><td>Tonul</td><td>neutru, detașat: nu judecă, nu își spune părerea</td><td>implicat: emoții, păreri, întrebări, exclamații</td></tr>
+        </tbody></table></div>
+        <ol class="steps">
+          <li><b>Numește tipul:</b> „Perspectiva narativă este subiectivă.” Asta valorează 2 puncte.</li>
+          <li><b>Persoana și naratorul</b>, cu un citat: „Relatarea se face la persoana I («…»), iar naratorul este și personaj.”</li>
+          <li><b>Ce dovedește perspectiva:</b> la cea subiectivă, gândurile, emoțiile și întrebările naratorului; la cea obiectivă, faptul că știe gândurile mai multor personaje și nu comentează.</li>
+          <li><b>Un detaliu în plus:</b> dacă naratorul povestește de la distanță în timp („Abia mai târziu am înțeles…”), spui că relatarea e retrospectivă. Dacă povestește întâmplarea altcuiva, e narator-martor.</li>
+        </ol>
+        <p class="ex">Fragment: „Am găsit scrisoarea abia seara, sub preș. Mi-au tremurat mâinile. Cine să-mi scrie mie, după atâția ani? Atunci n-am înțeles nimic; abia mult mai târziu am aflat cine o trimisese.”<br><br>Răspuns: „Perspectiva narativă este subiectivă. Relatarea se face la persoana I («am găsit», «mi-au tremurat»), iar naratorul este și personajul principal, care își povestește propria întâmplare. El știe doar cât trăiește, de aceea își pune întrebări: «Cine să-mi scrie mie?». Secvența «abia mult mai târziu am aflat» arată că relatarea este retrospectivă: naratorul povestește de la distanță în timp.”</p>
+        <p><b>Atenție:</b> nu confunda autorul (omul care a scris cartea) cu naratorul (vocea care povestește în text), nici atunci când naratorul spune „eu”.</p>
+        <div class="go"><button class="btn ghost" data-go="Perspectiva narativă">Exersează: perspectiva narativă</button></div>
+      </article>
+
+      <article class="card lesson" id="l-personaj">
+        <h2>Personajul: trăsături, caracterizare, relații</h2>
+        <p>Cerințe care pot apărea la Subiectul al II-lea: „o trăsătură a personajului X”, „două modalități de caracterizare a personajului”, „relația dintre cele două personaje”, „conflictul dintre personaje”, „rolul detaliilor în conturarea portretului”.</p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Caracterizarea</th><th>Cum o recunoști</th><th>Exemplu</th></tr></thead><tbody>
+          <tr><td>Directă, de narator</td><td>Naratorul spune deschis cum e personajul</td><td>„Era un om harnic și tăcut.”</td></tr>
+          <tr><td>Directă, de alt personaj</td><td>Alt personaj vorbește despre el</td><td>„— Ion n-a mințit niciodată, zise vecina.”</td></tr>
+          <tr><td>Autocaracterizare</td><td>Personajul vorbește despre sine</td><td>„Eu nu mă las până nu termin.”</td></tr>
+          <tr><td>Indirectă</td><td>Deduci trăsătura din fapte, vorbe, gesturi, îmbrăcăminte, casă, nume, relațiile cu ceilalți</td><td>„Își împărțea pâinea cu oricine i-o cerea.” Deci e generos.</td></tr>
+        </tbody></table></div>
+        <p><b>„Prezintă o trăsătură a personajului”:</b></p>
+        <ol class="steps">
+          <li><b>Numește trăsătura</b> cu un cuvânt: curiozitatea, generozitatea, orgoliul, timiditatea.</li>
+          <li><b>Prima dovadă:</b> o secvență din text (o faptă, o replică, o descriere) și ce arată.</li>
+          <li><b>A doua dovadă:</b> altă secvență și modul de caracterizare (direct sau indirect).</li>
+          <li><b>Încheie:</b> ce spune trăsătura despre personaj.</li>
+        </ol>
+        <p><b>Relația dintre personaje:</b> spui ce fel de relație este (prietenie, iubire, autoritate, rivalitate, conflict), cum se vede (replici, gesturi, ton, ce fac unul pentru altul) și dacă se schimbă pe parcursul fragmentului.</p>
+        <p><b>Conflictul</b> poate fi exterior, între personaje (vor lucruri opuse, se ceartă), sau interior, în sufletul unui personaj (ezită între două dorințe).</p>
+        <p class="ex">„O trăsătură a Mariei este curiozitatea. Naratorul o caracterizează direct, spunând că avea «cea mai mare colecție de întrebări din sat». Trăsătura reiese și indirect, din fapte: când nimeni nu-i știe răspunsul, caută singură la bibliotecă, «până când găsea». Așadar, Maria este un personaj dornic să învețe.”</p>
+        <div class="go"><button class="btn ghost" data-go="Personajul">Exersează: personajul</button></div>
       </article>
 
       <article class="card lesson" id="l-orto">
@@ -211,6 +300,7 @@
   </section>
 
   <section id="v-grila" class="wrap">
+    <article class="card gz" id="gz" aria-labelledby="gz-t"></article>
     <div class="chips" id="chips" aria-label="Alege tema"></div>
     <div class="gl">
       <article class="card sheet">
@@ -228,6 +318,10 @@
         <div class="dots" id="dots" aria-hidden="true"></div>
         <div class="cats" id="cats"></div>
         <button id="reset" class="link">Ia scorul de la zero</button>
+        <div class="pn">
+          <button class="pn-b" id="pn-b" type="button" aria-label="Alt sfat de la Peniță"><svg viewBox="0 0 90 118" aria-hidden="true"><path class="pn-c" d="M45 4C68 28 78 54 72 80L45 112 18 80C12 54 22 28 45 4Z"/><path d="M45 76V106" stroke="#0d1b5c" stroke-width="3" stroke-linecap="round"/><g class="pn-e"><ellipse cx="35" cy="44" rx="6" ry="7" fill="#fff"/><circle cx="36" cy="45" r="3" fill="#0d1b5c"/></g><g class="pn-e"><ellipse cx="55" cy="44" rx="6" ry="7" fill="#fff"/><circle cx="56" cy="45" r="3" fill="#0d1b5c"/></g><path d="M38 58q7 6 14 0" fill="none" stroke="#0d1b5c" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+          <div><p class="pn-n">Peniță</p><p class="pn-t" id="pn-t" aria-live="polite"></p></div>
+        </div>
       </aside>
     </div>
   </section>
@@ -270,6 +364,7 @@
         <div class="card sticky"><p class="lbl">Citește textul:</p><p class="lit-t" id="iitit"></p><div id="iitext" class="lit"></div><p class="src">Text creat pentru exercițiu</p></div>
         <div id="itemsII"></div>
       </div>
+      <article class="card corr" id="corr" hidden></article>
     </div>
   </section>
 
@@ -278,16 +373,31 @@
   </section>
 
   <footer class="wrap foot">
-    <p><b>Fără cookie-uri, fără statistici, cont doar dacă vrei.</b> Site-ul nu încarcă nimic de pe alte site-uri. Fără cont, răspunsurile și scorul rămân doar în browserul tău. Dacă îți faci cont, cerem doar un nume ales de tine și o parolă, fără email. Parola nu o păstrăm: salvăm doar o amprentă din care nu se poate afla. Progresul din cont stă pe serverul site-ului până ștergi contul. Dacă alegi corectarea cu AI, răspunsurile la subiectul respectiv sunt trimise la Anthropic (firma care face Claude) doar ca să fie corectate. Plata se face prin Stripe; noi nu vedem datele cardului.</p>
+    <p><b>Fără cookie-uri, fără urmărire, cont doar dacă vrei.</b> Site-ul nu încarcă nimic de pe alte site-uri. Numărăm doar câte vizite are site-ul pe zi: un simplu număr, fără IP și fără să știm cine ești. Dacă browserul tău cere „Do Not Track”, nici atât. Fără cont, răspunsurile și scorul rămân doar în browserul tău. Dacă îți faci cont, cerem doar un nume ales de tine și o parolă. Emailul e opțional, doar ca să poți intra cu el, și nu-ți trimitem nimic. Parola și emailul nu le păstrăm: salvăm doar o amprentă din care nu se pot afla. Progresul din cont stă pe serverul site-ului până ștergi contul. Dacă alegi corectarea cu AI, răspunsurile la subiectul respectiv sunt trimise la Anthropic (firma care face Claude) doar ca să fie corectate. Plata se face prin Stripe; noi nu vedem datele cardului.</p>
     <p>Textele sunt originale, scrise pentru exercițiu. Baremul urmează structura baremului de Bac și te ajută să te verifici. Nu e o notă oficială.</p>
     <p id="don" hidden></p>
   </footer>
 </main>
+<nav class="bnav" id="bnav" aria-label="Secțiuni">
+  <span class="bn-ind" id="bn-ind" aria-hidden="true"></span>
+  <a href="#invata" data-v="invata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.6 4 8.6 4 12 6c3.4-2 6.4-2 9-.5V19c-2.6-1.5-5.6-1.5-9 .5-3.4-2-6.4-2-9-.5zM12 6v13.5"/></svg><span>Învață</span></a>
+  <a href="#grila" data-v="grila"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5 5 8l3-3M3.5 12.5 5 14l3-3M3.5 18.5 5 20l3-3M11.5 6.5h9M11.5 12.5h9M11.5 18.5h9"/></svg><span>Grilă</span></a>
+  <a href="#subiecte" data-v="subiecte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 12.5h7M9 16.5h7"/></svg><span>Subiecte</span></a>
+  <a href="#progres" data-v="progres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 15.5l4.5-5 4 3.5 6-7.5"/></svg><span>Progres</span></a>
+</nav>
 <button class="totop" id="totop" type="button" aria-label="Înapoi sus"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="tt-bg" cx="22" cy="22" r="19"/><circle class="tt-fg" id="ttfg" cx="22" cy="22" r="19" pathLength="1"/><path d="M22 29V15M15.5 21.5 22 15l6.5 6.5"/></svg></button>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 <dialog class="acc" id="acc" aria-labelledby="acc-t">
   <button class="acc-x" id="acc-x" type="button" aria-label="Închide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <div id="acc-body"></div>
+</dialog>
+<dialog class="acc ig" id="ig" aria-labelledby="ig-t">
+  <button class="acc-x" id="ig-x" type="button" aria-label="Închide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+  <h2 id="ig-t">Cardul tău pentru story</h2>
+  <p class="acc-lead">Pune-l pe Instagram sau trimite-l prietenilor. Pe card nu apare numele tău.</p>
+  <img id="ig-img" class="ig-img" alt="Cardul cu progresul tău la română">
+  <div class="ig-act"><button class="btn" id="ig-share" type="button" hidden>Trimite</button><a class="btn ghost" id="ig-dl" download="exersare-bac.png">Salvează imaginea</a></div>
+  <p class="acc-note">Pe telefon poți și să ții apăsat pe imagine ca s-o salvezi.</p>
 </dialog>
 <script src="subiecte.js"></script>
 <script>
@@ -298,12 +408,17 @@ const words=s=>(String(s).match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)||[])
 const nrCuv=n=>n===1?'1 cuvânt':(n===0||(n%100>=1&&n%100<=19))?n+' cuvinte':n+' de cuvinte';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const S='Sensul din text',F='Figuri de stil',P='Perspectiva narativă',T='Teatru',O='Ortografie și punctuație',C='Cerințele de Bac';
-const CATS=[S,F,P,T,O,C];
-const LESSON={[S]:'l-subiect1',[F]:'l-figuri',[P]:'l-proza',[T]:'l-teatru',[O]:'l-orto',[C]:'l-subiect1'};
+const VS='Versificație',TM='Tema și titlul',PZ='Proză',PE='Personajul';
+const CATS=[S,F,VS,TM,T,PZ,P,PE,O,C];
+const LESSON={[S]:'l-subiect1',[F]:'l-figuri',[VS]:'l-versuri',[TM]:'l-tema',[T]:'l-teatru',[PZ]:'l-proza',[P]:'l-perspectiva',[PE]:'l-personaj',[O]:'l-orto',[C]:'l-subiect1'};
+/* Lecțiile și temele de grile din care se umple cercul fiecăreia (10 răspunsuri corecte = lecție terminată) */
+const LECTII=[['l-subiect1',[S,C]],['l-argument',[C]],['l-figuri',[F]],['l-poezie',[F]],['l-versuri',[VS]],['l-tema',[TM]],['l-teatru',[T]],['l-proza',[PZ]],['l-perspectiva',[P]],['l-personaj',[PE]],['l-orto',[O]]];
+const PE_LECTIE=10;
 const IDS=['A1','A2','A3','A4','A5','B','II'];
 const MAX={A1:6,A2:6,A3:6,A4:6,A5:6,B:20,II:10};
 const RANGE={A5:[30,50],B:[150,0],II:[50,0]};
-const BAREM={A1:'3 p pentru fiecare secvență: un sinonim sau o explicație potrivită în context.',A2:'6 p pentru mențiunea corectă, din paragraful cerut; 3 p dacă e vagă.',A3:'3 p pentru fiecare dintre cele două elemente corecte.',A4:'6 p pentru explicația adecvată, cu justificare din text; 3 p dacă e schematică.',A5:'4 p prezentarea (2 p dacă e schematică) + 2 p încadrarea în 30–50 de cuvinte.',B:'Opinie 2 p · două argumente enunțate 2 p · dezvoltarea lor 6 p (unul din fragment, unul din experiența ta) · concluzie 2 p · conectori 2 p · exprimare 2 p · ortografie și punctuație 2 p · minimum 150 de cuvinte 2 p.',II:'Conținut 6 p (cu citate din text; schematic 3 p) · redactare 4 p: limbă literară, logica ideilor, ortografie, punctuație, câte 1 p.'};
+/* Baremul după modelul oficial pentru Bac 2027 (CNPEE) */
+const BAREM={A1:'2 p + 2 p: sensul din text al fiecăruia (un sinonim sau o explicație potrivită în context) · 1 p: răspunsul scris în enunț · 1 p: exprimare, ortografie și punctuație.',A2:'4 p: informația cerută, corectă și exactă · 1 p: răspunsul scris în enunț · 1 p: exprimare, ortografie și punctuație.',A3:'2 p + 2 p: cele două elemente cerute (sau ce se cere + secvența din text care o justifică) · 1 p: răspunsul în enunț · 1 p: exprimare, ortografie și punctuație.',A4:'2 p: motivul · 2 p: explicația nuanțată, cu sprijin în text (1 p dacă e doar o încercare) · 1 p: răspunsul în enunț · 1 p: exprimare, ortografie și punctuație.',A5:'2 p: ce se cere (atitudinea, reacția etc.) · 2 p: prezentarea nuanțată (1 p dacă e doar o încercare) · 1 p: 30–50 de cuvinte · 1 p: exprimare, ortografie și punctuație.',B:'Opinie 1 p · două argumente enunțate 2 × 2 p · dezvoltate 2 × 2 p · folosirea fragmentului 3 p (doar un citat: 1 p) + experiența ta 1 p · concluzie 1 p · conectori 2 p · limbă literară 1 p · ortografie și punctuație 1 p · așezare în pagină 1 p · minimum 150 de cuvinte 1 p.',II:'Conținut 6 p, de exemplu la perspectiva narativă: tipul ei 2 p + prezentarea cu exemple din text 4 p (ezitantă 2 p; fără raportare la text 1 p) · redactare 4 p: limbă literară, logica ideilor, ortografie, punctuație, câte 1 p (doar dacă ai minimum 50 de cuvinte).'};
 const Q=(c,f,q,o,a,e)=>({c,f,q,o,a,e});
 const BANK=[
 Q(F,'Doar vântul, ca un câine fără pace,\nMai latră prin grădina de sub munte.','Ce figură de stil apare în secvența „ca un câine fără pace”?',['metaforă','comparație','enumerație','hiperbolă'],1,'Vântul este pus alături de un câine prin cuvântul de comparație „ca”, deci este o comparație.'),
@@ -345,16 +460,16 @@ Q(S,'Părea un prieten bun, dar la primul necaz și-a dat arama pe față.','Ce 
 Q(S,'Vorbele lui grele au rămas multă vreme între noi.','Ce înseamnă în text cuvântul „grele”?',['care cântăresc mult','dure, dureroase','greu de pronunțat','multe'],1,'Aici „grele” are sens figurat: vorbele au fost dure și au rănit.'),
 Q(P,'Am deschis ușa încet. Inima îmi bătea atât de tare, încât eram sigur că o aude toată casa.','Ce fel de perspectivă narativă are fragmentul?',['obiectivă, cu narator omniscient','subiectivă, cu narator-personaj','obiectivă, cu narator la persoana a III-a','fragmentul nu are narator'],1,'Verbele și pronumele la persoana I („am deschis”, „îmi”, „eram”) arată un narator-personaj care își spune trăirile: perspectivă subiectivă.'),
 Q(P,'Ilie știa că tatăl lui nu-l va ierta. Bătrânul se prefăcea că nu-l vede, dar se gândea la el toată ziua.','Ce arată că naratorul este omniscient?',['folosește persoana I','cunoaște gândurile ambelor personaje','folosește dialogul','descrie un peisaj'],1,'Naratorul știe ce gândesc și Ilie, și tatăl lui. Doar un narator omniscient cunoaște gândurile tuturor personajelor.'),
-Q(P,'','Ce rol are, de obicei, descrierea de la începutul unui text narativ?',['încheie acțiunea','fixează locul și timpul și creează atmosfera','redă dialogul personajelor','exprimă opinia autorului despre cititor'],1,'Descrierea inițială fixează cadrul (unde și când se petrece acțiunea) și creează atmosfera.'),
+Q(PZ,'','Ce rol are, de obicei, descrierea de la începutul unui text narativ?',['încheie acțiunea','fixează locul și timpul și creează atmosfera','redă dialogul personajelor','exprimă opinia autorului despre cititor'],1,'Descrierea inițială fixează cadrul (unde și când se petrece acțiunea) și creează atmosfera.'),
 Q(P,'','Care dintre acestea este o marcă a perspectivei subiective?',['verbe și pronume la persoana I','verbe la persoana a III-a','lipsa dialogului','prezența titlului'],0,'Când naratorul vorbește la persoana I despre ce trăiește el însuși, perspectiva este subiectivă.'),
 Q(P,'Eram și eu în sat când s-a întâmplat. L-am văzut pe Gheorghe ieșind din casă, palid, cu scrisoarea în mână.','Ce fel de narator are fragmentul?',['narator omniscient','narator-martor, care povestește ce a văzut','narator-personaj principal, care își spune propria poveste','fragmentul nu are narator'],1,'Naratorul vorbește la persoana I, dar povestește întâmplarea altui personaj, pe care a văzut-o. Este un narator-martor.'),
 Q(P,'','Ce înseamnă că naratorul este omniscient?',['nu știe nimic despre personaje','știe totul despre personaje, inclusiv gândurile lor','este personajul principal','vorbește doar la persoana I'],1,'Omniscient înseamnă „atotștiutor”: naratorul cunoaște și faptele, și gândurile personajelor.'),
 Q(P,'','Ce înseamnă că naratorul este omniprezent?',['poate fi în mai multe locuri și urmărește personaje aflate departe unele de altele','apare des în dialog','este prezent doar la început','nu se vede în text'],0,'Naratorul omniprezent trece dintr-un loc în altul și urmărește acțiuni din locuri diferite.'),
-Q(P,'','Ce rol are, de obicei, dialogul într-un text narativ?',['fixează doar locul acțiunii','caracterizează personajele și dă dinamism acțiunii','încheie textul','exprimă sentimentele autorului'],1,'Prin ce spun și cum spun, personajele se caracterizează indirect, iar acțiunea devine mai vie.'),
-Q(P,'Casa era mică, cu ferestre albastre și un pridvor de lemn, umbrit de un nuc bătrân.','Ce mod de expunere este folosit?',['narațiune','descriere','dialog','monolog'],1,'Fragmentul prezintă cum arată un loc, deci este o descriere.'),
-Q(P,'— Ce faci aici? a întrebat-o mama.\n— Te așteptam, a răspuns fata.','Ce mod de expunere este folosit?',['descriere','dialog','narațiune la persoana I','monolog'],1,'Personajele vorbesc între ele, cu linie de dialog. Este dialog.'),
-Q(P,'','Ce mod de expunere relatează întâmplări, în ordinea în care se petrec?',['descrierea','narațiunea','dialogul','argumentarea'],1,'Narațiunea relatează fapte, întâmplări, în succesiunea lor.'),
-Q(P,'Ion își împărțea pâinea cu oricine i-o cerea, chiar și când el însuși rămânea flămând.','Ce fel de caracterizare apare aici?',['directă, făcută de narator','indirectă, prin fapte, care arată generozitatea','autocaracterizare','caracterizare prin nume'],1,'Naratorul nu spune direct că Ion e generos: o aflăm din faptele lui. Este o caracterizare indirectă.'),
+Q(PZ,'','Ce rol are, de obicei, dialogul într-un text narativ?',['fixează doar locul acțiunii','caracterizează personajele și dă dinamism acțiunii','încheie textul','exprimă sentimentele autorului'],1,'Prin ce spun și cum spun, personajele se caracterizează indirect, iar acțiunea devine mai vie.'),
+Q(PZ,'Casa era mică, cu ferestre albastre și un pridvor de lemn, umbrit de un nuc bătrân.','Ce mod de expunere este folosit?',['narațiune','descriere','dialog','monolog'],1,'Fragmentul prezintă cum arată un loc, deci este o descriere.'),
+Q(PZ,'— Ce faci aici? a întrebat-o mama.\n— Te așteptam, a răspuns fata.','Ce mod de expunere este folosit?',['descriere','dialog','narațiune la persoana I','monolog'],1,'Personajele vorbesc între ele, cu linie de dialog. Este dialog.'),
+Q(PZ,'','Ce mod de expunere relatează întâmplări, în ordinea în care se petrec?',['descrierea','narațiunea','dialogul','argumentarea'],1,'Narațiunea relatează fapte, întâmplări, în succesiunea lor.'),
+Q(PE,'Ion își împărțea pâinea cu oricine i-o cerea, chiar și când el însuși rămânea flămând.','Ce fel de caracterizare apare aici?',['directă, făcută de narator','indirectă, prin fapte, care arată generozitatea','autocaracterizare','caracterizare prin nume'],1,'Naratorul nu spune direct că Ion e generos: o aflăm din faptele lui. Este o caracterizare indirectă.'),
 Q(T,'VASILE (trântind ușa): Nu mai vreau să aud nimic!\nMARIA (încet, cu ochii în pământ): Bine... cum vrei tu.','Ce rol are notația „(încet, cu ochii în pământ)”?',['descrie decorul','marchează intrarea în scenă','o caracterizează indirect pe Maria: tristă, supusă','arată ora la care se petrece acțiunea'],2,'Notațiile despre ton și gesturi arată starea personajului: Maria pare tristă și se supune. Este o caracterizare indirectă.'),
 Q(T,'','Care dintre acestea NU este un rol al notațiilor autorului în textul dramatic?',['arată gesturile, mimica și tonul personajelor','marchează intrările și ieșirile din scenă','descriu decorul','redau comentariile naratorului despre personaje'],3,'Textul dramatic nu are narator. Notațiile autorului arată gesturi, ton, mișcarea scenică și decorul.'),
 Q(T,'','Cum se mai numesc notațiile autorului dintr-un text dramatic?',['replici','didascalii (indicații scenice)','strofe','monologuri'],1,'Notațiile autorului se mai numesc didascalii sau indicații scenice și apar de obicei în paranteză.'),
@@ -400,19 +515,101 @@ Q(C,'','Câte puncte valorează Subiectul I la proba de română?',['30','50','1
 Q(C,'','Câte puncte primești din oficiu la proba de română?',['0','5','10','20'],2,'Se acordă 10 puncte din oficiu. Restul: Subiectul I 50, Subiectul al II-lea 10, Subiectul al III-lea 30.'),
 Q(C,'','Câte cuvinte trebuie să aibă minimum răspunsul la Subiectul al II-lea?',['30','50','150','400'],1,'Subiectul al II-lea cere minimum 50 de cuvinte. Ca să ai loc pentru citate, țintește 80–120.'),
 Q(C,'','Câte cuvinte trebuie să aibă minimum textul argumentativ de la Subiectul I, punctul B?',['50','100','150','400'],2,'Textul argumentativ trebuie să aibă minimum 150 de cuvinte. Țintește în jur de 200.'),
-Q(C,'','Ce conector folosești ca să începi concluzia textului argumentativ?',['în primul rând','de exemplu','în concluzie','deoarece'],2,'„În concluzie” (sau „așadar”, „prin urmare”) anunță concluzia.')];
+Q(C,'','Ce conector folosești ca să începi concluzia textului argumentativ?',['în primul rând','de exemplu','în concluzie','deoarece'],2,'„În concluzie” (sau „așadar”, „prin urmare”) anunță concluzia.'),
+Q(C,'','La cerința „Precizează o atitudine a naratorului, justificându-ți răspunsul cu o secvență semnificativă din text”, ce trebuie să scrii?',['doar atitudinea, fără citat','atitudinea și un citat din text care o dovedește','doar un citat, fără să numești atitudinea','părerea ta despre narator'],1,'În baremul pentru 2027 primești 2 puncte pentru atitudine și 2 puncte pentru secvența din text care o justifică.'),
+Q(C,'','La cerințele 1–4 din Subiectul I (A), pentru ce primești 1 punct chiar dacă răspunsul nu e complet corect?',['pentru că ai scris cu pix albastru','pentru că ai subliniat răspunsul','pentru că ai copiat titlul textului','pentru că ai răspuns în enunț, adică într-o propoziție completă'],3,'Baremul dă 1 punct pentru răspunsul formulat în enunț și 1 punct pentru exprimare, ortografie și punctuație, dacă răspunsul tratează cerința.'),
+Q(C,'','În textul argumentativ (Subiectul I, B), cum iei cele mai multe puncte pentru fragment?',['explicând ce arată fragmentul și legându-l de argumentul tău','copiind un citat lung, fără explicație','povestind tot fragmentul','nemenționând deloc fragmentul'],0,'Folosirea fragmentului într-un argument aduce 3 puncte. Simpla citare a unor secvențe aduce doar 1 punct.'),
+Q(C,'','La „Prezintă, în 30–50 de cuvinte, …” (Subiectul I), câte puncte sunt doar pentru încadrarea în limita de cuvinte, în baremul pentru 2027?',['3 puncte','6 puncte','1 punct','niciunul'],2,'Încadrarea în 30–50 de cuvinte aduce 1 punct. Restul: 4 puncte pe conținut și 1 punct pe exprimare.'),
+Q(VS,'Pe dealul gol, bătrâna casă tace,\nCu streașina plecată ca o frunte;\nDoar vântul, ca un câine fără pace,\nMai latră prin grădina de sub munte.','Ce fel de rimă au aceste versuri?',['împerecheată (aabb)','încrucișată (abab)','îmbrățișată (abba)','monorimă (aaaa)'],1,'Rimează versul 1 cu 3 („tace” – „pace”) și 2 cu 4 („frunte” – „munte”). Schema abab este rima încrucișată.'),
+Q(VS,'','Cum se numește o strofă de patru versuri?',['distih','terțină','catren','monostih'],2,'Strofa de patru versuri se numește catren. Distihul are două versuri, iar terțina, trei.'),
+Q(VS,'','Câte versuri are o terțină?',['două','trei','patru','cinci'],1,'Terțina este strofa de trei versuri.'),
+Q(VS,'','Ce este măsura unui vers?',['numărul de strofe din poezie','numărul de silabe din vers','numărul de cuvinte care rimează','numărul de figuri de stil'],1,'Măsura este numărul de silabe dintr-un vers. O afli despărțind versul în silabe.'),
+Q(VS,'Pe dealul gol, bătrâna casă tace','Câte silabe are acest vers?',['9','10','11','12'],2,'Pe-dea-lul-gol-bă-trâ-na-ca-să-ta-ce: 11 silabe.'),
+Q(VS,'Toamna vine pe cărare,\nCu frunzișul în culoare;\nPlouă rar și bate vânt,\nFrunzele cad pe pământ.','Ce fel de rimă au aceste versuri?',['încrucișată (abab)','îmbrățișată (abba)','fără rimă','împerecheată (aabb)'],3,'Primele două versuri rimează între ele („cărare” – „culoare”), apoi următoarele două („vânt” – „pământ”). Schema aabb este rima împerecheată.'),
+Q(VS,'Pe lac se-ntinde ceața deasă,\nȘi luna doarme sub un nor;\nUn greier cântă-ncetișor\nLa geamul vechi de lângă casă.','Ce fel de rimă au aceste versuri?',['împerecheată (aabb)','încrucișată (abab)','îmbrățișată (abba)','monorimă (aaaa)'],2,'Versul 1 rimează cu 4 („deasă” – „casă”), iar 2 cu 3 („nor” – „încetișor”). Schema abba este rima îmbrățișată.'),
+Q(VS,'Plouă, plouă, plouă-ntruna','Accentul cade pe silabele 1, 3, 5 și 7 (PLOU-ă, PLOU-ă). Ce ritm are versul?',['iambic','trohaic','versul nu are ritm','monorim'],1,'O silabă accentuată urmată de una neaccentuată (PLOU-ă) formează ritmul trohaic.'),
+Q(VS,'','Ce înseamnă ritm iambic?',['o silabă accentuată urmată de una neaccentuată, repetat','versuri fără rimă','o silabă neaccentuată urmată de una accentuată, repetat','strofe de câte trei versuri'],2,'Iambul este format dintr-o silabă neaccentuată și una accentuată: „pe DEA-lul GOL”. Invers (accentuată + neaccentuată) este troheul.'),
+Q(VS,'','Cum se numesc versurile de lungimi diferite, fără rimă și fără ritm regulat?',['versuri clasice','versuri libere','catrene','monorime'],1,'Versul liber nu are rimă, măsură sau ritm fixe. Apare mai ales în poezia modernă.'),
+Q(VS,'','Ce sunt versurile albe?',['versuri care rimează toate între ele','versuri foarte scurte, de două silabe','versuri scrise la persoana a III-a','versuri fără rimă, dar cu ritm și măsură regulate'],3,'Versurile albe nu au rimă, dar păstrează ritmul și măsura.'),
+Q(VS,'Fântâna-și ține apa ca pe-o taină','De ce „pe-o” se numără ca o singură silabă?',['pentru că e scris cu literă mică','pentru că vocalele unite prin cratimă se rostesc într-o singură silabă','pentru că e la sfârșitul versului','pentru că rimează'],1,'Cratima arată că cele două vocale se rostesc împreună, deci „pe-o” formează o singură silabă.'),
+Q(VS,'','Ce rol au, de obicei, rima și ritmul regulat într-o poezie?',['arată câte personaje are poezia','dau muzicalitate versurilor și susțin starea transmisă','înlocuiesc titlul','transformă poezia în proză'],1,'Rima și ritmul dau muzicalitate versurilor și ajută la transmiterea stării poetice: liniște, tristețe, bucurie.'),
+Q(TM,'','Ce este tema unui text literar?',['numele autorului','numărul de strofe','prima propoziție','subiectul general despre care este textul'],3,'Tema este subiectul general al textului: natura, iubirea, copilăria, trecerea timpului etc.'),
+Q(TM,'Copilăria mea a rămas sub grindă,\nCa fluturele prins într-un pahar,\nIar chipul meu de-atunci, din vechea oglindă,\nMă caută, mă strigă... în zadar.','Care este tema acestei strofe?',['iubirea','copilăria pierdută','războiul','munca la câmp'],1,'Eul liric vorbește despre copilăria rămasă în urmă, la care nu se mai poate întoarce („în zadar”). Tema este copilăria pierdută.'),
+Q(TM,'','Ce este un motiv literar?',['motivul pentru care autorul a scris textul','o greșeală de exprimare','un element care se repetă și susține tema (de exemplu: casa, drumul, luna)','un personaj negativ'],2,'Motivul este o imagine sau un element care revine în text și susține tema: luna, fereastra, drumul, ploaia.'),
+Q(TM,'Toamna sună-n frunze uscate,\nToamna plânge pe acoperiș,\nToamna-mi bate la ușă: e frig.','Ce motiv se repetă și susține tema în aceste versuri?',['motivul mării','motivul primăverii','motivul toamnei','motivul călătoriei cu trenul'],2,'„Toamna” revine în fiecare vers. Este motivul care susține tema trecerii timpului și starea de tristețe.'),
+Q(TM,'','Ce este ideea poetică?',['numele eului liric','ce transmite poezia despre tema ei','numărul de strofe','prima rimă din text'],1,'Ideea poetică este mesajul: de exemplu, la tema copilăriei, ideea poate fi că trecutul nu se mai întoarce.'),
+Q(TM,'','Ce faci la cerința „Prezintă tema poeziei, valorificând două secvențe din text”?',['povestești viața autorului','numeri versurile','scrii doar titlul','numești tema și o arăți în două citate comentate'],3,'Numești tema, apoi alegi două secvențe din text și spui ce arată fiecare despre temă.'),
+Q(TM,'','La „semnificația titlului”, ce nu trebuie să lipsească?',['legătura dintre titlu și conținutul textului, cu exemple','numărul de litere din titlu','data la care a fost scris textul','o rimă'],0,'Spui ce numește titlul (tema, un motiv, un personaj, un loc), cum se leagă de text, cu un citat, și ce sugerează.'),
+Q(TM,'Titlu: „Fereastra”\nDin fereastra mea văd anotimpurile trecând: verdele devine galben, galbenul devine alb, iar eu rămân același, cu fruntea lipită de geam.','Ce sugerează titlul „Fereastra”, raportat la fragment?',['o reclamă pentru ferestre','un loc din care eul privește lumea trecând, fără să participe la ea','o petrecere','o călătorie lungă'],1,'Fereastra este motivul central: eul privește prin ea trecerea timpului, dar rămâne nemișcat. Titlul sugerează izolarea și contemplarea.'),
+Q(TM,'Titlu: „Ultima zi de vară”','Ce sugerează, cel mai probabil, acest titlu?',['o rețetă de vară','o competiție sportivă','un manual de geografie','sfârșitul unei perioade frumoase și trecerea timpului'],3,'„Ultima” arată un sfârșit, iar vara e asociată cu libertatea și bucuria. Titlul sugerează trecerea timpului și nostalgia.'),
+Q(TM,'','Ce este incipitul?',['începutul unui text literar','finalul unui text','titlul','o figură de stil'],0,'Incipitul este secvența de început a textului. Fixează adesea timpul, locul, personajele sau starea.'),
+Q(TM,'','Ce înseamnă un final deschis?',['un final fericit','un final în care totul se lămurește','un final care lasă loc de întrebări și interpretări','un final scris în versuri'],2,'Finalul deschis nu lămurește totul: cititorul își imaginează ce urmează. Finalul închis rezolvă conflictul.'),
+Q(TM,'','Când spui că un text are o construcție simetrică?',['când are un număr par de strofe','când toate versurile rimează','când finalul reia o imagine sau o replică de la început','când titlul are două cuvinte'],2,'Dacă finalul reia o imagine de la început, între incipit și final există o relație de simetrie.'),
+Q(PE,'Bătrânul era un om aspru la vorbă, dar bun la inimă.','Ce fel de caracterizare apare aici?',['indirectă, prin fapte','directă, făcută de narator','autocaracterizare','prin nume'],1,'Naratorul spune deschis cum este bătrânul („aspru la vorbă, dar bun la inimă”). Este o caracterizare directă.'),
+Q(PE,'— Eu nu mă las niciodată până nu termin ce am început, spuse Andrei.','Ce mod de caracterizare apare aici?',['caracterizare directă, făcută de narator','autocaracterizare','caracterizare prin mediu','caracterizare prin nume'],1,'Andrei vorbește despre sine. Când personajul își spune singur trăsăturile, este o autocaracterizare.'),
+Q(PE,'— Mihai n-a lipsit niciodată de la antrenament, zise antrenorul.','Cine face caracterizarea directă aici?',['naratorul','alt personaj (antrenorul)','Mihai însuși','nimeni'],1,'Seriozitatea lui Mihai este spusă de alt personaj, antrenorul. Este o caracterizare directă făcută de alt personaj.'),
+Q(PE,'Camera lui era plină de cărți, așezate în ordine pe rafturi, cu etichete scrise de mână.','Ce sugerează, indirect, descrierea camerei?',['un om leneș și dezordonat','un om ordonat, căruia îi place să citească','un om care nu iubește cărțile','un om grăbit'],1,'Mediul în care trăiește personajul îl caracterizează indirect: cărțile ordonate și etichetele arată pasiunea pentru lectură și ordinea.'),
+Q(PE,'Ana a roșit, și-a coborât privirea și a șoptit un „mulțumesc” abia auzit.','Ce trăsătură reiese din gesturile Anei?',['îndrăzneala','furia','lăcomia','timiditatea'],3,'Gesturile (roșește, își coboară privirea, șoptește) o caracterizează indirect: Ana este timidă.'),
+Q(PE,'Haina lui veche era peticită cu grijă, iar ghetele, deși tocite, străluceau de curățenie.','Ce sugerează, indirect, aceste detalii?',['un om sărac, dar îngrijit și demn','un om bogat și risipitor','un om neglijent','un om care nu iese din casă'],0,'Haina peticită și ghetele tocite arată sărăcia, dar grija și curățenia arată demnitatea personajului.'),
+Q(PE,'','La cerința „Prezintă o trăsătură a personajului X”, cu ce începi?',['cu viața autorului','cu rezumatul întregii cărți','cu numele trăsăturii (de exemplu: generozitatea)','cu o figură de stil'],2,'Întâi numești trăsătura, apoi o dovedești cu secvențe din text: fapte, replici, gesturi.'),
+Q(PE,'','Prin ce se poate face caracterizarea indirectă?',['doar prin ce spune naratorul direct','doar prin titlu','prin fapte, limbaj, gesturi, îmbrăcăminte, mediu, nume și relațiile cu ceilalți','doar prin rimă'],2,'Caracterizarea indirectă se deduce din tot ce face, spune și are personajul.'),
+Q(PE,'— Fă cum zic eu și nu mai comenta! strigă tatăl.\n— Bine, tată, răspunse fiul, cu capul plecat.','Ce relație dintre personaje sugerează fragmentul?',['de prietenie între egali','de autoritate: tatăl poruncește, iar fiul se supune','de rivalitate sportivă','nu există nicio relație'],1,'Tonul poruncitor al tatălui și supunerea fiului („cu capul plecat”) arată o relație de autoritate.'),
+Q(PE,'','Ce este conflictul interior?',['o ceartă între două personaje','un război descris în text','o greșeală de punctuație','lupta din sufletul unui personaj, între două dorințe sau sentimente'],3,'Conflictul interior se petrece în sufletul personajului, care ezită între două dorințe. Cel exterior este între personaje.'),
+Q(PE,'','Ce faci la cerința „Prezintă relația dintre cele două personaje”?',['spui ce fel de relație este și o dovedești cu replici, gesturi sau fapte din text','descrii doar locul acțiunii','numeri replicile fiecăruia','povestești viața autorului'],0,'Numești relația (prietenie, autoritate, conflict, iubire) și o arăți cu exemple din text.'),
+Q(PZ,'Într-o dimineață de noiembrie, pe ulița goală a satului, se auzeau doar câinii.','Ce indicii de timp și de spațiu apar?',['„câinii” (timp) și „se auzeau” (spațiu)','„într-o dimineață de noiembrie” (timp) și „pe ulița goală a satului” (spațiu)','nu apar indicii de timp sau de spațiu','doar indicii de spațiu'],1,'„Într-o dimineață de noiembrie” arată când, iar „pe ulița goală a satului” arată unde se petrece acțiunea.'),
+Q(PZ,'','Ce rol au, de obicei, indiciile de timp și de spațiu într-un text narativ?',['arată rima textului','înlocuiesc dialogul','exprimă doar opinia cititorului','fixează cadrul acțiunii și o fac credibilă'],3,'Timpul și spațiul fixează cadrul, fac întâmplarea credibilă și pot crea atmosfera.'),
+Q(PZ,'Odaia era strâmtă și întunecoasă; o singură fereastră mică dădea spre un zid.','Ce atmosferă creează această descriere a spațiului?',['una apăsătoare, de închidere și izolare','una veselă, de sărbătoare','una de aventură pe mare','una de competiție'],0,'Spațiul strâmt și întunecos, cu fereastra spre un zid, sugerează închiderea și izolarea.'),
+Q(PZ,'','Ce este monologul interior?',['o discuție între mai multe personaje','descrierea unui peisaj','redarea gândurilor unui personaj, așa cum îi trec prin minte','un titlu lung'],2,'Monologul interior redă direct gândurile personajului, fără ca el să le rostească cu voce tare.'),
+Q(PZ,'Afară ningea liniștit. Fulgii mari se așezau pe ramurile negre ale nucului, iar ferestrele caselor se aprindeau una câte una.','Ce imagini artistice domină această descriere?',['auditive','olfactive','vizuale','gustative'],2,'Fulgii, ramurile negre, ferestrele care se aprind sunt lucruri văzute. Domină imaginile vizuale.'),
+Q(P,'Abia mult mai târziu am înțeles de ce plecase bunicul în noaptea aceea.','Ce arată secvența „Abia mult mai târziu am înțeles”?',['că naratorul este omniscient','că relatarea este retrospectivă: naratorul povestește de la distanță în timp','că textul este dramatic','că nu există narator'],1,'Naratorul își amintește o întâmplare trecută și o înțelege abia mai târziu. Relatarea este retrospectivă.'),
+Q(P,'','Câte puncte valorează, în baremul pentru 2027, numirea corectă a tipului de perspectivă narativă la Subiectul al II-lea?',['6 puncte','10 puncte','0 puncte','2 puncte'],3,'Tipul perspectivei (obiectivă sau subiectivă) aduce 2 puncte. Prezentarea cu exemple din text aduce încă 4, iar redactarea alte 4.'),
+Q(P,'Maria se uită pe geam și oftă. Nu știa dacă scrisoarea ajunsese. Vecinul, de partea cealaltă a străzii, se gândea și el la același lucru.','Ce fel de perspectivă narativă are fragmentul?',['obiectivă: narator omniscient, la persoana a III-a','subiectivă: narator-personaj','subiectivă: narator-martor','fragmentul nu are narator'],0,'Naratorul vorbește la persoana a III-a și cunoaște gândurile a două personaje aflate în locuri diferite. Este omniscient: perspectivă obiectivă.'),
+Q(P,'','Care este diferența dintre autor și narator?',['sunt mereu aceeași persoană','autorul este omul care a scris cartea; naratorul este vocea care povestește în text','naratorul scrie titlul, autorul scrie textul','autorul apare doar în poezie'],1,'Autorul este persoana reală. Naratorul este vocea din text, chiar și atunci când spune „eu”.'),
+Q(P,'Mi-era frică. Ce-o să zică tata când o să afle? Am ascuns caietul sub pernă și m-am prefăcut că dorm.','Ce arată că perspectiva este subiectivă?',['persoana a III-a și tonul neutru','notațiile autorului','rima și ritmul','persoana I, emoțiile și întrebările naratorului-personaj'],3,'Verbele la persoana I („am ascuns”, „m-am prefăcut”), emoția („mi-era frică”) și întrebarea pe care și-o pune arată perspectiva subiectivă.'),
+Q(P,'','Ce înseamnă viziunea „din spate”?',['naratorul știe mai mult decât personajele, ca un narator omniscient','naratorul vede doar spatele personajelor','naratorul știe mai puțin decât personajele','naratorul este un personaj negativ'],0,'Viziunea „din spate” este a naratorului omniscient: știe mai mult decât oricare personaj, inclusiv gândurile tuturor.')];
 
 const MODELS=globalThis.SUBIECTE||[];
 
 /* ---------- Setări pe care le schimbi tu (vezi CITESTE-MA.md) ---------- */
 const CONFIG={
-  linkPlata:'https://buy.stripe.com/test_cNi9AVa5GcF93tXcLYcAo00', // linkul Stripe Payment Link (acum de TEST); gol = corectarea cu AI nu apare
+  linkPlata:'',                    // linkul Stripe Payment Link (cel „live”, când ai PFA)
+  plataInCurand:true,              // true = butonul „Deblochează corectarea” arată „vine în curând” și doar numără cine îl apasă
   textPret:'5 corectări · 10 lei', // ce scrie sub buton (prețul real îl pui în Stripe)
-  linkDonatie:''                   // opțional: link de donație (Revolut, Buy Me a Coffee, Stripe)
+  linkDonatie:'',                  // opțional: link de donație (Revolut, Buy Me a Coffee, Stripe)
+  dataBac:'2027-06-14'             // ziua probei scrise de română (proba E.a), pentru numărătoarea din copertă; schimb-o la anul
 };
 const API='/.netlify/functions/';
 
-const st={cat:'Toate',hist:[],queue:[],cur:null,picked:null,mi:0,ans:{},rev:{},pts:{},big:false,tf:'clasic',cod:'',ramase:null,ai:{}};
+/* ---------- Statistici anonime ----------
+   Trimitem doar „+1” pentru azi (o dată pe sesiune pentru fiecare eveniment), fără nimic despre vizitator.
+   Dacă browserul cere „Do Not Track” sau „Global Privacy Control”, nu trimitem nimic. */
+const STAT_OFF=navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||location.protocol==='file:';
+const VAZUT='exersare-bac-vazut';
+function numara(e){
+  if(STAT_OFF)return;
+  try{const k='exersare-bac-n-'+e;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(x){}
+  const body=JSON.stringify({e});
+  try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/vizita',body))return}catch(x){}
+  fetch('/api/vizita',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body}).catch(()=>{});
+}
+
+const st={cat:'Toate',hist:[],queue:[],cur:null,picked:null,mi:0,ans:{},rev:{},pts:{},big:false,tf:'clasic',cod:'',ramase:null,ai:{},tinta:0,zile:[],insigne:[],tema:'',mod:'',gz:null};
+const TINTE=[5,6,7,8,9,10]; // notele pe care și le poate pune elevul ca țintă (0 = fără țintă)
+/* Insignele (se câștigă o dată și rămân) și temele de culori pe care le deblochează */
+const INS=[
+  {id:'grila1',n:'Prima grilă',d:'Răspunde la prima grilă.',ic:'pen'},
+  {id:'corect10',n:'10 corecte',d:'Strânge 10 răspunsuri corecte la grile.',ic:'check'},
+  {id:'zile3',n:'3 zile la rând',d:'Exersează 3 zile la rând.',ic:'flame'},
+  {id:'subiect1',n:'Primul subiect',d:'Corectează un subiect, cu baremul sau cu profesorul virtual.',ic:'sheet'},
+  {id:'zile7',n:'7 zile la rând',d:'Exersează 7 zile la rând.',ic:'flame'},
+  {id:'tinta',n:'Ținta atinsă',d:'Ajunge la nota pe care ți-ai pus-o ca țintă.',ic:'target'},
+  {id:'lectii',n:'Toate lecțiile',d:'Termină toate cele '+LECTII.length+(LECTII.length%100>=1&&LECTII.length%100<=19?'':' de')+' lecții.',ic:'books'}];
+const TEME=[
+  {id:'',n:'Clasică',ins:null,sw:['#0d1b5c','#2346e0','#d62839']},
+  {id:'hartie',n:'Hârtie veche',ins:'corect10',sw:['#3b2a1a','#8a4b1f','#b5523b']},
+  {id:'padure',n:'Pădure',ins:'zile3',sw:['#0f2a22','#0f7a55','#c8394c']},
+  {id:'apus',n:'Apus',ins:'tinta',sw:['#2b1a3a','#8e3fb5','#d4492f']}];
+const ZIRE=/^\d{4}-\d{2}-\d{2}$/;
 let saveT=0,resetArmed=0,clearArmed=0,curView='';
 
 /* ---------- Animații (doar dacă sistemul nu cere mișcare redusă) ---------- */
@@ -456,6 +653,12 @@ function applyState(s){
   if(Number.isInteger(s.mi)&&s.mi>=0&&s.mi<MODELS.length)st.mi=s.mi;
   for(const k of ['ans','rev','pts','ai'])if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k]))st[k]=s[k];
   if(typeof s.cod==='string'&&s.cod.length<=64)st.cod=s.cod;
+  if(s.tinta===0||TINTE.includes(s.tinta))st.tinta=s.tinta;
+  if(Array.isArray(s.zile))st.zile=[...new Set(s.zile.filter(z=>typeof z==='string'&&ZIRE.test(z)))].sort().slice(-400);
+  if(Array.isArray(s.insigne))st.insigne=[...new Set(s.insigne.filter(i=>INS.some(b=>b.id===i)))];
+  if(typeof s.tema==='string'&&TEME.some(t=>t.id===s.tema))st.tema=s.tema;
+  if(s.mod===''||s.mod==='zi'||s.mod==='noapte')st.mod=s.mod;
+  if(s.gz&&typeof s.gz==='object'&&typeof s.gz.zi==='string'&&ZIRE.test(s.gz.zi)&&Number.isInteger(s.gz.p))st.gz={zi:s.gz.zi,p:s.gz.p};
 }
 const okQ=q=>q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length;
 const sub=k=>{const m=String(st.mi);if(!st[k][m]||typeof st[k][m]!=='object')st[k][m]={};return st[k][m]};
@@ -480,7 +683,12 @@ function renderTally(){
   const last=h.slice(-40);$('dots').innerHTML=Array.from({length:40},(_,i)=>`<i class="${last[i]?(last[i].ok?'y':'n'):''}"></i>`).join('');
   $('cats').innerHTML=CATS.map(c=>{const a=h.filter(x=>x.c===c);if(!a.length)return '';const k=a.filter(x=>x.ok).length;return `<div><p class="cr"><span>${esc(c)}</span><span>${k} / ${a.length}</span></p><div class="meter"><span style="width:${Math.round(k*100/a.length)}%"></span></div></div>`}).join('');
 }
-function answer(i){if(!st.cur||st.picked!==null)return;st.picked=i;st.hist.push({c:st.cur.c,ok:i===st.cur.a});$('opts').classList.add('now');renderQ();renderTally();save();$('next').focus()}
+function answer(i){
+  if(!st.cur||st.picked!==null)return;
+  st.picked=i;const ok=i===st.cur.a;st.hist.push({c:st.cur.c,ok});numara('grila');$('opts').classList.add('now');renderQ();renderTally();
+  if(ok)confetti($('opts').querySelector('.opt.right'),st.cur.o[i]);
+  penitaZice(ok);ziActiva();verificaInsigne();save();$('next').focus();
+}
 function next(){
   if(st.cur&&st.picked===null)st.queue.push(st.cur);
   let i=st.queue.findIndex(inCat);
@@ -529,21 +737,24 @@ const CODRE=/^BAC-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
 let aiBusy=false;
 function aiMsg(t){$('ai-stat').textContent=t||''}
 async function api(path,opt){
-  const r=await fetch(API+path,opt);let j={};
+  const r=await fetch(path.startsWith('/')?path:API+path,opt);let j={};
   try{j=await r.json()}catch(e){}
+  if(r.status===429&&!(j&&j.eroare))j={eroare:'Prea multe încercări de pe aceeași rețea (de exemplu, wifi-ul școlii). Mai încearcă peste un minut.'}; // limita pusă de Netlify
   return {ok:r.ok,status:r.status,j};
 }
 function renderAI(){
   pickState();
-  const show=!!(CONFIG.linkPlata||st.cod||$('ai-stat').textContent);$('ai').hidden=!show;if(!show)return;
+  const soon=!!CONFIG.plataInCurand,link=soon?'':CONFIG.linkPlata;
+  const show=!!(link||soon||st.cod||$('ai-stat').textContent);$('ai').hidden=!show;if(!show)return;
   const el=$('ai-act');
   if(st.cod){
     const n=st.ramase;
     el.innerHTML=`<p class="ai-left">${n===null?'Verific codul…':n>0?`Mai ai <b>${n}</b> ${n===1?'corectare':'corectări'}`:'Ai folosit toate corectările'}</p>
-      ${n===0&&CONFIG.linkPlata?`<a class="btn red" href="${esc(CONFIG.linkPlata)}" rel="noopener">Ia încă un pachet</a>`:`<button class="btn red" id="ai-go" ${aiBusy||!n?'disabled':''}>${aiBusy?'<span class="scrib" aria-hidden="true"><svg viewBox="0 0 46 16"><path pathLength="1" d="M3 10c4-7 7 5 11 0s7-7 11 0 7 5 11 0 6-6 7-3"/></svg></span>Corectez… (până la un minut)':'Corectează cu AI'}</button>`}
+      ${n===0&&link?`<a class="btn red" href="${esc(link)}" rel="noopener">Ia încă un pachet</a>`:`<button class="btn red" id="ai-go" ${aiBusy||!n?'disabled':''}>${aiBusy?'<span class="scrib" aria-hidden="true"><svg viewBox="0 0 46 16"><path pathLength="1" d="M3 10c4-7 7 5 11 0s7-7 11 0 7 5 11 0 6-6 7-3"/></svg></span>Corectez… (până la un minut)':'Corectează cu AI'}</button>`}
       <p class="ai-code">Codul tău: <code>${esc(st.cod)}</code> · <button class="linkbtn" id="ai-out">alt cod</button></p>`;
   }else{
-    el.innerHTML=`${CONFIG.linkPlata?`<a class="btn red" href="${esc(CONFIG.linkPlata)}" rel="noopener">Deblochează corectarea</a>
+    el.innerHTML=`${soon?`<button class="btn red" id="ai-soon" type="button">Deblochează corectarea</button>
+      <p class="ai-price">${esc(CONFIG.textPret)} · în curând</p>`:link?`<a class="btn red" id="ai-pay" href="${esc(link)}" rel="noopener">Deblochează corectarea</a>
       <p class="ai-price">${esc(CONFIG.textPret)}</p>`:''}
       <details class="ai-have"><summary>Am deja un cod</summary><div><input id="ai-in" autocomplete="off" spellcheck="false" placeholder="BAC-XXXX-XXXX" aria-label="Codul de corectare"><button class="btn" id="ai-use">Folosește</button></div></details>`;
   }
@@ -572,7 +783,7 @@ async function aiGrade(){
   try{
     const {ok,j}=await api('corecteaza',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cod:st.cod,subiect:st.mi,raspunsuri:a})});
     if(typeof j.ramase==='number')st.ramase=j.ramase;
-    if(ok&&j.items){st.ai[st.mi]={items:j.items,sfat:j.sfat||''};aiMsg(j.sfat?'Sfat: '+j.sfat:'');renderAIGrades();pickUpd();const f=$('ai-A1')||$('ai-B');if(f)f.scrollIntoView({block:'center'})}
+    if(ok&&j.items){st.ai[st.mi]={items:j.items,sfat:j.sfat||''};aiMsg(j.sfat?'Sfat: '+j.sfat:'');renderAIGrades();pickUpd();ziActiva();verificaInsigne();const f=$('ai-A1')||$('ai-B');if(f)f.scrollIntoView({block:'center'})}
     else aiMsg(j.eroare||'Corectarea nu a mers. Mai încearcă.');
   }catch(e){aiMsg('Nu am putut ajunge la server. Verifică internetul și mai încearcă.')}
   aiBusy=false;renderAI();save();
@@ -584,8 +795,9 @@ function renderAIGrades(){
     tot+=g.p;
     el.innerHTML=`<p class="sc">Profesorul virtual: ${g.p} / ${MAX[id]}</p>${g.bine?`<p><b>Ce e bine:</b> ${esc(g.bine)}</p>`:''}${g.lipsa?`<p><b>De îmbunătățit:</b> ${esc(g.lipsa)}</p>`:''}`;
   }
-  $('aitotal').hidden=!R;$('aitotal').textContent=R?'Profesorul virtual: '+tot+' / 60 de puncte':'';
+  $('aitotal').hidden=!R;$('aitotal').textContent=R?'Profesorul virtual: '+tot+' / 60 de puncte'+tintaScurt():'';
   if(R&&R.sfat&&!aiBusy&&!$('ai-stat').textContent)aiMsg('Sfat: '+R.sfat);
+  renderCorr();
 }
 async function aiActivate(sid){
   aiMsg('Verific plata…');$('ai').hidden=false;
@@ -604,7 +816,8 @@ function renderRev(){
     const v=Number.isInteger(P[id])?P[id]:'';if(v!==''){any=true;tot+=v}
     el.innerHTML=`<p class="bm"><b>Barem:</b> ${esc(BAREM[id])}</p><p><b>Răspuns model:</b>\n${esc(M.r[id])}</p><label class="self">Punctajul tău: <select data-p="${id}"><option value="">alege</option>${Array.from({length:MAX[id]+1},(_,k)=>`<option value="${k}" ${v===k?'selected':''}>${k} din ${MAX[id]}</option>`).join('')}</select></label>`;
   }
-  $('total').hidden=!(on&&any);$('total').textContent='Te-ai notat: '+tot+' / 60';
+  $('total').hidden=!(on&&any);$('total').textContent='Te-ai notat: '+tot+' / 60'+tintaScurt();
+  renderCorr();
 }
 
 /* ---------- Progresul meu: nota estimată ---------- */
@@ -618,8 +831,23 @@ function progStats(){
   MODELS.forEach((_,i)=>{const g=gradeOf(i);if(!g)return;subs.push(Object.assign({i},g));P+=g.p;M+=g.m;if(g.ai)ai++;for(const id in g.it){per[id].p+=g.it[id];per[id].m+=MAX[id];per[id].n++}});
   return {per,subs,P,M,ai};
 }
+/* Ținta: nota pe care o vrea elevul. Nota = 1 + 9 × (partea din puncte), deci pentru nota T îți trebuie (T-1)/9 din puncte. */
+const tParte=t=>(t-1)/9;
+const tPuncte=t=>Math.ceil(60*tParte(t)-1e-9); // din 60, la Subiectele I și II
+function tintaScurt(){return st.tinta?' · pentru '+st.tinta+' îți trebuie cam '+tPuncte(st.tinta):''}
+function tintaHtml(nota,medie){ // nota și medie (din 60) sunt null dacă nu e încă niciun subiect corectat
+  const T=st.tinta;
+  const chips=TINTE.map(n=>`<button class="tchip" type="button" data-tinta="${n}" aria-pressed="${n===T}">${n}</button>`).join('');
+  let m;
+  if(!T)m='Ce notă vrei să iei? Alege-ți ținta și îți arătăm câte puncte îți trebuie și cât mai ai până acolo.';
+  else if(nota==null)m=`Pentru <b>${T}</b> îți trebuie în medie cam <b>${tPuncte(T)} din 60</b> de puncte la Subiectele I și II. Corectează un subiect ca să vezi cât de aproape ești.`;
+  else if(nota+1e-9>=T)m=`<b>Ai atins ținta de ${T}!</b> ${T<10?'Ține-te așa sau alege o țintă mai mare.':'Ține-te așa până la examen.'}`;
+  else m=`Până la <b>${T}</b> mai ai de urcat <b>${fmt(T-nota,2)}</b>. Pentru ${T} îți trebuie în medie <b>${tPuncte(T)} din 60</b> de puncte la Subiectele I și II. Acum ai în medie ${nr(medie)}.`;
+  return `<div class="tinta"><p class="kick" id="tinta-l">Ținta ta la Bac</p><div class="tchips" role="group" aria-labelledby="tinta-l">${chips}</div><p class="tmsg${T&&nota!=null&&nota+1e-9>=T?' ok':''}" aria-live="polite">${m}</p></div>`;
+}
 const CIRC='<svg class="gcirc" viewBox="0 0 240 150" aria-hidden="true"><path pathLength="1" d="M128 14c62 2 100 26 98 60s-44 62-106 62S14 108 16 72 62 12 134 20"/></svg>';
-function renderProg(){
+function renderProg(quiet){ // quiet = fără animații (de ex. când elevul doar își schimbă ținta)
+  const T=st.tinta,tg=T?`<i class="tg" style="left:${(tParte(T)*100).toFixed(1)}%"></i>`:'';
   const S=progStats(),h=st.hist,hk=h.filter(x=>x.ok).length,nStart=MODELS.filter((_,i)=>started(i)).length,N=MODELS.length;
   const strip=MODELS.map((m,i)=>{
     const g=S.subs.find(s=>s.i===i),pc=g?g.p/g.m:0,cls=g?(pc>=.5?'ok':'lo'):started(i)?'st':'';
@@ -634,7 +862,8 @@ function renderProg(){
       <div><h2>Nota ta estimată apare aici</h2>
       <p>Fă un subiect, apoi corectează-te: cu baremul (alegi punctajul la fiecare cerință) sau cu profesorul virtual. Din punctele tale îți arătăm ce notă ai putea lua la Bac și unde poți câștiga cele mai multe puncte.</p>
       <div class="cta2"><a class="btn" href="#subiecte">Fă un subiect</a>${nStart?`<span class="mute">Ai început ${nStart} ${nStart===1?'subiect':de(nStart)+'subiecte'}. Corectează-${nStart===1?'l':'le'} ca să vezi nota.</span>`:''}</div></div></article>
-      <div class="tiles"><div class="card tile rv"><p>Grile</p>${grile}</div><div class="card tile rv"><p>Subiecte începute</p><b>${nStart}</b><small>din ${N}</small></div></div>${stripCard}`;
+      <article class="card pc tcard rv">${tintaHtml(null,null)}</article>
+      <div class="tiles"><div class="card tile rv"><p>Grile</p>${grile}</div><div class="card tile rv"><p>Subiecte începute</p><b>${nStart}</b><small>din ${N}</small></div></div>${motivHtml()}${stripCard}`;
   }else{
     const fr=S.P/S.M,nota=1+9*fr,full=S.subs.filter(s=>s.m===60);
     const best=(full.length?full:S.subs).reduce((a,b)=>b.p/b.m>a.p/a.m?b:a);
@@ -645,17 +874,19 @@ function renderProg(){
       tip=`<div class="tip"><p><b>Unde câștigi cel mai mult:</b> ${esc(LBL[weak])} (în medie ${nr(x.p/x.n)} din ${MAX[weak]}).${n2-nota>=.05?` Dacă urci aici la ${tp} din ${MAX[weak]}, nota estimată ajunge la <b>${fmt(n2,2)}</b>.`:''}</p><a class="link" href="#${LES[weak]||'l-subiect1'}">Recitește lecția</a></div>`;
     }else if(weak)tip=`<div class="tip ok"><p><b>Stai bine la toate cerințele.</b> Continuă cu subiecte noi, ca să rămâi în formă.</p></div>`;
     const rows=IDS.map(id=>{const x=S.per[id];
-      if(!x.n)return `<div class="irow none"><p class="cr"><span><b>${NRI[id]}</b>${esc(LBL[id])}</span><span>necorectat</span></p><div class="meter"><span style="width:0"></span></div></div>`;
-      return `<div class="irow${id===weak&&wr<.85?' weak':''}"><p class="cr"><span><b>${NRI[id]}</b>${esc(LBL[id])}</span><span>${nr(x.p/x.n)} / ${MAX[id]}</span></p><div class="meter"><span style="width:${Math.round(x.p*100/x.m)}%"></span></div></div>`}).join('');
+      if(!x.n)return `<div class="irow none"><p class="cr"><span><b>${NRI[id]}</b>${esc(LBL[id])}</span><span>necorectat</span></p><div class="meter"><span style="width:0"></span>${tg}</div></div>`;
+      return `<div class="irow${id===weak&&wr<.85?' weak':''}"><p class="cr"><span><b>${NRI[id]}</b>${esc(LBL[id])}</span><span>${nr(x.p/x.n)} / ${MAX[id]}</span></p><div class="meter"><span style="width:${Math.round(x.p*100/x.m)}%"></span>${tg}</div></div>`}).join('');
     const msg=nota>=9?'Excelent! Ești pe drumul spre o notă foarte mare.':nota>=7?'Foarte bine! Cu încă puțin exercițiu urci și mai sus.':nota>=5?'Treci de pragul de 5. Cu exercițiu, nota urcă repede.':'Încă sub 5, dar fiecare subiect corectat te ajută. Începe cu sfatul de mai jos.';
     const conf=S.M>=180?3:S.M>=60?2:1;
     $('prog').innerHTML=`<div class="pgrid">
       <article class="card grade rv">
         <p class="kick">Nota ta estimată la română</p>
         <div class="gbig${nota<5?' low':''}">${CIRC}<b id="gnum" data-cu="${nota.toFixed(2)}" data-dec="2" data-from="1">${fmt(nota,2)}</b></div>
-        <div class="scale" aria-hidden="true"><div class="track"><span class="fill" style="width:${((nota-1)/9*100).toFixed(1)}%"></span><i class="thr"></i></div><div class="ticks">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<span>${n}</span>`).join('')}</div></div>
+        <div class="scale" aria-hidden="true"><div class="track"><span class="fill" style="width:${((nota-1)/9*100).toFixed(1)}%"></span><i class="thr"></i>${T?`<i class="tgt" style="left:${(tParte(T)*100).toFixed(1)}%"></i>`:''}</div><div class="ticks">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<span${n===T?' class="t"':''}>${n}</span>`).join('')}</div></div>
         <p class="gmsg">${msg}</p>
         <p class="conf">Cât de sigură e estimarea: <span class="cbar c${conf}" aria-hidden="true"><i></i><i></i><i></i></span> <b>${['','mică','medie','bună'][conf]}</b>${conf<3?' · corectează mai multe subiecte':''}</p>
+        ${tintaHtml(nota,fr*60)}
+        ${T&&nota+1e-9>=T?`<div class="stampt" aria-hidden="true"><b>${T}</b>ținta<br>atinsă</div>`:''}
       </article>
       <div class="tiles">
         <div class="card tile rv"><p>Subiecte corectate</p><b data-cu="${S.subs.length}">${S.subs.length}</b><small>din ${N}${S.ai?` · ${S.ai} cu profesorul virtual`:''}</small></div>
@@ -664,12 +895,315 @@ function renderProg(){
         <div class="card tile rv"><p>Grile</p>${grile}</div>
       </div>
     </div>
-    <article class="card pc rv"><h3>Pe cerințe</h3><p class="mute">Media ta la fiecare cerință, din toate subiectele corectate.</p><div class="irows">${rows}</div>${tip}</article>
+    ${motivHtml()}
+    <article class="card pc rv"><h3>Pe cerințe</h3><p class="mute">Media ta la fiecare cerință, din toate subiectele corectate.${T?` Linia subțire arată unde trebuie să ajungi pentru ținta de ${T}.`:''}</p><div class="irows">${rows}</div>${tip}</article>
     ${stripCard}`;
   }
   $('prog').insertAdjacentHTML('beforeend',`<p class="mute calc"><b>Cum calculăm.</b> La Bac, Subiectele I și II valorează 60 de puncte, Subiectul al III-lea (eseul) 30, iar 10 puncte primești din oficiu. Eseul nu e pe site, așa că presupunem că acolo te descurci la fel ca aici. Luăm punctajul profesorului virtual când există, altfel pe cel pe care ți l-ai dat singur după barem. E o estimare, nu o notă oficială. Ca să iei Bacul ai nevoie de minimum 5 la fiecare probă și de media generală minimum 6.</p>`);
+  $('prog').classList.toggle('q',!!quiet);
+  if(quiet){for(const el of $('prog').querySelectorAll('.rv'))el.classList.add('in');return}
   for(const b of $('prog').querySelectorAll('[data-cu]'))countUp(b,+b.dataset.cu,+(b.dataset.dec||0),+(b.dataset.from||0));
   reveal($('prog'));
+}
+
+/* ---------- Zilele în care ai exersat și seria ---------- */
+const zi0=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const azi=()=>zi0(new Date()); // data locală, AAAA-LL-ZZ
+const zAdd=(z,n)=>new Date(Date.parse(z+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+const zText=z=>{const [,l,d]=z.split('-').map(Number);return d+' '+LUNI[l-1]};
+const pl=(n,s,p)=>n===1?'1 '+s:n+' '+(n===0?'':de(n))+p;
+function serie(){const s=new Set(st.zile);let z=azi();if(!s.has(z))z=zAdd(z,-1);let n=0;while(s.has(z)){n++;z=zAdd(z,-1)}return n}
+function ziActiva(){ // o grilă, un răspuns scris sau o corectare = ai exersat azi
+  const z=azi();if(st.zile.includes(z))return;
+  st.zile.push(z);st.zile=st.zile.slice(-400);save();
+  const n=serie();if(n>=2)toast('Ziua '+n+' la rând! Revino și mâine, ca seria să crească.');
+  verificaInsigne();
+}
+
+/* ---------- Insigne și teme ---------- */
+const ICO={pen:'<path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"/>',check:'<circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.7 2.7 5.5-5.6"/>',flame:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.6 3-5.6 3.9-9 2.1 1.5 3 3.4 3.1 5.1 1-.8 1.6-2 1.7-3.3 2.2 1.8 4.3 4.4 4.3 7.2 0 3.4-2.6 6-6.5 6z"/>',sheet:'<path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 13.5l2 2 4-4"/>',target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',books:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM15.6 5.3l3.8-1 3.9 15.4-3.8 1zM4 8h4M10 8h4"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/>'};
+const ico=(k,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+function lectiePct(cats){const n=st.hist.filter(x=>x.ok&&cats.includes(x.c)).length;return Math.min(100,Math.round(n*100/PE_LECTIE))}
+function castigate(){
+  const h=st.hist,ok=h.filter(x=>x.ok).length,s=serie(),ps=progStats(),nota=ps.M?1+9*ps.P/ps.M:null;
+  return {grila1:h.length>0,corect10:ok>=10,zile3:s>=3,zile7:s>=7,subiect1:ps.subs.length>0,tinta:!!st.tinta&&nota!=null&&nota+1e-9>=st.tinta,lectii:LECTII.every(l=>lectiePct(l[1])>=100)};
+}
+function verificaInsigne(){
+  const c=castigate(),noi=INS.filter(b=>c[b.id]&&!st.insigne.includes(b.id));
+  if(!noi.length)return;
+  for(const b of noi)st.insigne.push(b.id);
+  save();
+  const t=TEME.find(x=>x.ins&&noi.some(b=>b.id===x.ins));
+  toast((noi.length>1?'Ai primit '+noi.length+' insigne noi!':'Insignă nouă: „'+noi[0].n+'”!')+(t?' Ai deblocat și tema „'+t.n+'”: o alegi din Progresul meu.':noi.length>1?' Le vezi în Progresul meu.':' O vezi în Progresul meu.'));
+  if(curView==='progres')renderProg(true);
+}
+function setTema(id){
+  const t=TEME.find(x=>x.id===id);
+  if(!t||(t.ins&&!st.insigne.includes(t.ins)))id='';
+  st.tema=id;
+  if(id)document.documentElement.dataset.tema=id;else delete document.documentElement.dataset.tema;
+  fundal.culori();
+}
+
+/* ---------- Zi / noapte (fără alegere: ca telefonul sau calculatorul) ---------- */
+const mqNoapte=matchMedia('(prefers-color-scheme: dark)');
+const esteNoapte=()=>st.mod?st.mod==='noapte':mqNoapte.matches;
+function setMod(m){
+  st.mod=m==='zi'||m==='noapte'?m:'';
+  const c=document.documentElement.classList;c.toggle('zi',st.mod==='zi');c.toggle('noapte',st.mod==='noapte');
+  const n=esteNoapte(),b=$('modbtn');
+  b.classList.toggle('nt',n);b.setAttribute('aria-pressed',String(n));b.setAttribute('aria-label','Mod de noapte');b.title=n?'Treci pe modul de zi':'Treci pe modul de noapte';
+  fundal.culori();
+}
+if(mqNoapte.addEventListener)mqNoapte.addEventListener('change',()=>{if(!st.mod)setMod('')});
+
+/* ---------- Fundalul: cărți și foi care plutesc, în straturi (paralaxă) ----------
+   Totul se desenează aici, în browser. Pe telefon e mai ușor (mai puține obiecte, 30 de cadre pe secundă),
+   se oprește când pagina nu se vede și stă pe loc dacă sistemul cere mișcare redusă. */
+const fundal=(()=>{
+  const cv=$('fundal'),x=cv&&cv.getContext&&cv.getContext('2d');
+  if(!x)return {culori(){},start(){}};
+  const mobil=matchMedia('(pointer: coarse)').matches||innerWidth<700;
+  let W=0,H=0,F=[],M=[],N=[],col={pen:'35,70,224',red:'214,40,57',dark:false},run=false,last=0,raf=0;
+  const R=(a,b)=>a+Math.random()*(b-a);
+  const rgb=s=>{const m=String(s).match(/[\d.]+/g);return m?m.slice(0,3).map(v=>Math.round(+v)).join(','):'0,0,0'};
+  function desen(t){
+    if(!W)return;
+    const L=H+160,Y=(y,s)=>((y-s)%L+L)%L-80,sy=anim?scrollY:0,d=col.dark;
+    x.clearRect(0,0,W,H);
+    x.fillStyle=`rgba(${col.pen},${d?.34:.2})`;
+    for(const f of F){x.beginPath();x.arc(f.x,Y(f.y,sy*.12+t*4),f.r,0,7);x.fill()}
+    x.strokeStyle=`rgba(${col.pen},${d?.28:.15})`;x.lineWidth=1.5;
+    for(const m of M){x.save();x.translate(m.x,Y(m.y,sy*.35+t*9));x.rotate(m.a);x.strokeRect(0,0,m.bw,m.bh);x.beginPath();x.moveTo(3,9);x.lineTo(m.bw-3,9);x.moveTo(3,m.bh-9);x.lineTo(m.bw-3,m.bh-9);x.stroke();x.restore()}
+    for(const n of N){
+      x.save();x.translate(n.x,Y(n.y,sy*.7+t*16));x.rotate(n.a+Math.sin(t*.6+n.p)*.08);x.scale(n.s,n.s);
+      x.fillStyle=`rgba(${col.pen},${d?.1:.055})`;x.fillRect(-18,-24,36,48);
+      x.strokeStyle=`rgba(${col.red},${d?.5:.32})`;x.lineWidth=1.2;x.beginPath();x.moveTo(-11,-14);x.lineTo(11,-14);x.moveTo(-11,-6);x.lineTo(9,-6);x.moveTo(-11,2);x.lineTo(11,2);x.moveTo(-11,10);x.lineTo(5,10);x.stroke();x.restore();
+    }
+  }
+  function marime(){
+    const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);
+    if(!w||!h||(w===W&&Math.abs(h-H)<2))return;
+    const dpr=Math.min(mobil?1.5:2,devicePixelRatio||1);
+    W=w;H=h;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+    const k=Math.max(.45,Math.min(1.6,W*H/(1280*800))),L=H+160;
+    F=Array.from({length:Math.round(55*k)},()=>({x:R(0,W),y:R(0,L),r:R(.7,1.6)}));
+    M=Array.from({length:Math.round(10*k)},()=>({x:R(0,W-20),y:R(0,L),bw:R(12,20),bh:R(46,80),a:R(-.15,.15)}));
+    N=Array.from({length:Math.max(3,Math.round(7*k))},()=>({x:R(10,W-10),y:R(0,L),a:R(-.5,.5),s:R(.85,1.25),p:R(0,6)}));
+    if(!run)desen(0);
+  }
+  function culori(){const cs=getComputedStyle(cv);col={pen:rgb(cs.color),red:rgb(cs.borderTopColor),dark:esteNoapte()};if(!run)desen(0)}
+  function bucla(ms){raf=0;if(!run||document.hidden)return;const t=ms/1000;if(!mobil||t-last>=.033){last=t;desen(t)}raf=requestAnimationFrame(bucla)}
+  function start(){
+    culori();marime();addEventListener('resize',marime);
+    if(!anim)return;
+    run=true;raf=requestAnimationFrame(bucla);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run&&!raf)raf=requestAnimationFrame(bucla)});
+  }
+  return {culori,start};
+})();
+
+/* ---------- Câte zile până la Bac ---------- */
+function bacZile(){
+  const el=$('bacz'),[a,l,d]=String(CONFIG.dataBac||'').split('-').map(Number);
+  if(!el||!ZIRE.test(CONFIG.dataBac||''))return;
+  const z=Math.round((Date.parse(CONFIG.dataBac+'T00:00:00Z')-Date.parse(azi()+'T00:00:00Z'))/864e5);
+  if(z<0)return;
+  el.hidden=false;
+  const box=$('bacd'),s=String(z);
+  if(z===0){box.hidden=true;$('bact').innerHTML='<b>Azi</b> e proba scrisă de română. Baftă!';return}
+  $('bact').innerHTML=`<span class="vh">${z} </span>${z===1?'zi':de(z)+'zile'} până la proba scrisă de română<small>${d} ${LUNI[l-1]} ${a}</small>`;
+  box.innerHTML=[...s].map(c=>`<span>${anim?'0':c}</span>`).join('');
+  if(!anim)return;
+  const sp=box.children,t0=performance.now()+700,D=1500;
+  const f=t=>{
+    const k=Math.max(0,Math.min(1,(t-t0)/D)),v=String(Math.round(z*(1-Math.pow(1-k,3)))).padStart(s.length,'0');
+    [...v].forEach((c,i)=>{if(sp[i].textContent!==c){sp[i].textContent=c;if(sp[i].animate)sp[i].animate([{transform:'translateY(-45%)',opacity:.2},{transform:'none',opacity:1}],{duration:170,easing:'ease-out'})}});
+    if(k<1)requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+}
+
+/* ---------- Grila zilei: aceeași întrebare pentru toți, aleasă după dată ---------- */
+function gzIdx(z){let h=7;for(const c of z)h=(h*31+c.charCodeAt(0))>>>0;return h%BANK.length}
+function renderGZ(mod){ // mod: 'flip' = întoarce cartonașul după răspuns
+  const z=azi(),q=BANK[gzIdx(z)],r=st.gz&&st.gz.zi===z?st.gz:null,el=$('gz');
+  el.dataset.zi=z;
+  const head=`<p class="gz-k"><span>${ico('target')}Grila zilei</span><small>${zText(z)}</small></p>`;
+  const front=solo=>`<div class="gz-f">${head}${q.f?`<blockquote class="frag">${esc(q.f)}</blockquote>`:''}<h2 class="gz-q"${solo?' id="gz-t"':''}>${esc(q.q)}</h2><div class="gz-o">${q.o.map((o,i)=>`<button class="opt" type="button" data-gz="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div></div>`;
+  const back=solo=>{const ok=r.p===q.a,n=serie();return `<div class="gz-b${solo?' solo':''}">${head}<h2 class="gz-q sm"${solo?' id="gz-t"':''}>${esc(q.q)}</h2><p class="mark${ok?' ok':''}">${ok?'Corect!':'Greșit · răspunsul bun e '+'ABCD'[q.a]}</p><p class="gz-e"><b>${esc(q.o[q.a])}</b>. ${esc(q.e||'')}</p><p class="gz-m">${ok?'Bravo! ':''}Revino mâine pentru o grilă nouă.${n>1?' Ești la ziua '+n+' la rând.':''}</p></div>`};
+  if(!r){el.innerHTML=`<div class="gz-in">${front(true)}</div>`;return}
+  if(mod!=='flip'||!anim){el.innerHTML=`<div class="gz-in">${back(true)}</div>`;return}
+  el.innerHTML=`<div class="gz-in">${front(true)}${back(false)}</div>`;
+  const inn=el.firstChild;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>inn.classList.add('on')));
+  setTimeout(()=>{if(el.firstChild===inn)renderGZ()},900);
+}
+function gzAnswer(i){
+  const z=azi(),q=BANK[gzIdx(z)];
+  if(st.gz&&st.gz.zi===z)return;
+  if($('gz').dataset.zi!==z){renderGZ();return} // a trecut miezul nopții: altă întrebare
+  st.gz={zi:z,p:i};const ok=i===q.a;st.hist.push({c:q.c,ok});numara('grila');
+  const bs=$('gz').querySelectorAll('[data-gz]');
+  bs.forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
+  if(ok)confetti(bs[i],q.o[i]);
+  renderTally();ziActiva();verificaInsigne();save();
+  setTimeout(()=>renderGZ('flip'),anim?700:0);
+}
+
+/* ---------- Peniță, mascota cu sfaturi ---------- */
+const SFATURI=['Citește cerința de două ori înainte să scrii.','La „Explică”: spui ideea, apoi de ce, apoi dovada din text.','La 30–50 de cuvinte, numără-le: în afara limitei pierzi un punct.','La Subiectul I, răspunde în propoziții complete: la cerințele 1–4, asta valorează câte un punct.','La „Precizează…, justificându-ți răspunsul”: spui ce se cere, apoi dai un citat din text.','La perspectiva narativă, spune întâi dacă e obiectivă sau subiectivă: asta valorează 2 puncte.','Măsura unui vers e numărul de silabe. „Pe-o” și „și-n” se numără ca o singură silabă.','Când numești o figură de stil, spune și ce sugerează.','La textul argumentativ: opinie clară, două argumente, concluzie.','Pune virgulă înainte de „dar”, „însă” și „ci”.','„De asemenea” se scrie în două cuvinte, iar „niciun” se scrie legat.','Un argument din fragment și unul din viața ta: așa cere cerința.','Recitește la final: diacritice, virgule, cratime.','Notațiile autorului, din paranteze, arată gesturi, ton și decor.','Mărcile eului liric sunt pronumele și verbele la persoana I.','Puțin în fiecare zi bate mult într-o singură zi. Seria ta contează.'];
+const BRAVO=['Bravo! Exact așa.','Corect! Ține-o tot așa.','Perfect. Mai faci una?','Super! Se vede că ai citit lecția.'];
+const NUI=['Nu-i nimic. Citește explicația și mai încearcă una.','Aproape! Uită-te la explicație, apoi treci mai departe.','Greșelile de azi sunt punctele câștigate la Bac.'];
+let pnI=Math.floor(Math.random()*SFATURI.length);
+function penita(t){const el=$('pn-t');el.textContent=t;replay(el,'pop')}
+const penitaSfat=()=>{pnI=(pnI+1)%SFATURI.length;penita(SFATURI[pnI])};
+const penitaZice=ok=>{const a=ok?BRAVO:NUI;penita(a[Math.floor(Math.random()*a.length)])};
+
+/* ---------- Cercurile de progres de la lecții ---------- */
+function renderRings(animat){
+  const C=94.25;
+  for(const a of document.querySelectorAll('.lnav a')){
+    const l=LECTII.find(x=>'#'+x[0]===a.getAttribute('href'));if(!l)continue;
+    const p=lectiePct(l[1]);
+    let r=a.querySelector('.lr');
+    if(!r){a.insertAdjacentHTML('afterbegin','<span class="lr" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="lr-bg" cx="18" cy="18" r="15"/><circle class="lr-fg" cx="18" cy="18" r="15" transform="rotate(-90 18 18)"/><path class="lr-ck" d="M11.5 18.5l4.5 4.5 8.5-9.5"/></svg><i></i></span>');a.insertAdjacentHTML('beforeend','<span class="vh"></span>');r=a.querySelector('.lr')}
+    const fg=r.querySelector('.lr-fg');
+    if(animat&&anim){fg.style.transition='none';fg.style.strokeDashoffset=String(C);r.classList.remove('ok');void fg.getBoundingClientRect();fg.style.transition=''}
+    fg.style.strokeDashoffset=String(C*(1-p/100));
+    r.querySelector('i').textContent=p>=100?'':p+'%';
+    r.classList.toggle('ok',p>=100);
+    a.querySelector('.vh').textContent=p>=100?' (terminată)':' ('+p+'% făcut)';
+  }
+}
+
+/* ---------- Corectarea pe rând: bifele apar una câte una ---------- */
+const corrVazut={};
+let corrIO=null;
+function renderCorr(){
+  const el=$('corr'),g=gradeOf(st.mi);
+  if(!g){el.hidden=true;el.innerHTML='';el.classList.remove('wait','go');return}
+  const full=g.m===60,nota=full?1+9*g.p/60:null,sig=st.mi+':'+JSON.stringify(g.it);
+  if(el.dataset.sig===sig&&!el.hidden)return;
+  el.dataset.sig=sig;
+  const src=g.ai&&!g.eu?'Punctajele date de profesorul virtual.':g.ai?'Punctajele de la profesorul virtual și cele date de tine.':'Punctajele pe care ți le-ai dat după barem.';
+  const rows=IDS.filter(id=>id in g.it).map((id,k)=>{const v=g.it[id],ok=v>=MAX[id]/2;return `<li class="${ok?'y':'n'}" style="--k:${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ok?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M7 7l10 10M17 7 7 17"/>'}</svg><span><i class="cn">${NRI[id]}</i>${esc(LBL[id])}</span><b>${nr(v)} / ${MAX[id]}</b></li>`}).join('');
+  el.innerHTML=`<h3>Rezultatul tău la acest subiect</h3><p class="mute">${src}${full?'':` Ai notat ${Object.keys(g.it).length} din 7 cerințe.`}</p><ul class="corr-l">${rows}</ul><p class="corr-t"><span>Total</span><b><span class="tot">${nr(g.p)}</span> / ${g.m}</b>${full?`<em>nota estimată la acest subiect: <span class="nn">${fmt(nota,2)}</span></em>`:''}</p>`;
+  el.hidden=false;el.classList.remove('wait','go');
+  if(anim&&full&&corrVazut[st.mi]!==sig){
+    el.classList.add('wait');
+    if(!corrIO){corrIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target.classList.contains('wait'))corrGo()},{threshold:.3});corrIO.observe(el)}
+    else{corrIO.unobserve(el);corrIO.observe(el)}
+  }
+}
+function corrGo(){
+  const el=$('corr'),g=gradeOf(st.mi);if(!g)return;
+  corrVazut[st.mi]=el.dataset.sig;
+  el.classList.remove('wait');void el.offsetWidth;el.classList.add('go');
+  const n=el.querySelectorAll('.corr-l li').length,t=el.querySelector('.tot'),nn=el.querySelector('.nn');
+  el.style.setProperty('--n',n);t.textContent='0';if(nn)nn.textContent='1,00';
+  setTimeout(()=>{countUp(t,g.p,Number.isInteger(g.p)?0:1);if(nn)countUp(nn,1+9*g.p/60,2,1)},n*160+200);
+}
+
+/* ---------- Confetti din litere, la răspunsul corect ---------- */
+let cfL=null;
+function confetti(el,txt){
+  if(!anim||!el||!el.animate)return;
+  if(!cfL){cfL=document.createElement('div');cfL.className='cf-l';cfL.setAttribute('aria-hidden','true');document.body.appendChild(cfL)}
+  const r=el.getBoundingClientRect(),x0=r.left+Math.min(r.width/2,130),y0=r.top+r.height/2;
+  const L=(String(txt||'').toUpperCase().match(/\p{L}/gu)||[]).slice(0,12),lit=L.length>=3?L:[...'BRAVO'];
+  const C=['var(--red)','var(--pen)','#f2c14e','#3fb389'];
+  for(let i=0;i<20;i++){
+    const s=document.createElement('span');s.textContent=lit[i%lit.length];s.style.color=C[i%4];cfL.appendChild(s);
+    const a=Math.random()*Math.PI*2,v=60+Math.random()*110,dx=Math.cos(a)*v,dy=Math.sin(a)*v-60,rot=(Math.random()-.5)*600;
+    s.animate([{transform:`translate(${x0}px,${y0}px) scale(.5)`,opacity:1},{transform:`translate(${x0+dx*.75}px,${y0+dy*.75}px) rotate(${rot*.6}deg) scale(1.15)`,opacity:1,offset:.45},{transform:`translate(${x0+dx}px,${y0+dy+120}px) rotate(${rot}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>s.remove();
+  }
+}
+
+/* ---------- Progresul meu: seria, insignele, temele ---------- */
+function serieHtml(){
+  const n=serie(),z=azi(),s=new Set(st.zile),azi1=s.has(z),wd=(new Date().getDay()+6)%7,start=zAdd(z,-(wd+21));
+  let cells='';
+  for(let i=0;i<28;i++){const q=zAdd(start,i),on=s.has(q);cells+=`<i class="${on?'on':''}${q===z?' azi':''}${q>z?' fut':''}" style="--d:${i*18}ms" title="${zText(q)}${on?': ai exersat':''}"></i>`}
+  const msg=!n?'Exersează azi ca să începi o serie. O grilă e de ajuns.':azi1?'Azi ai exersat. Revino mâine, ca seria să crească.':`Exersează azi ca să nu pierzi seria de ${pl(n,'zi','zile')}.`;
+  const ig=st.hist.length||gradeOf(st.mi)||progStats().subs.length?`<button class="btn ghost igb" type="button" data-ig="1">${ico('insta')}Fă cardul pentru Instagram</button>`:'';
+  return `<article class="card pc serie rv"><h3>Seria ta</h3><p class="sbig">${ico('flame')}<b data-cu="${n}">${n}</b><span>${n===1?'zi':'zile'} la rând</span></p><p class="mute">${msg}</p>
+    <div class="cal" aria-hidden="true">${['L','Ma','Mi','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}${cells}</div>
+    <p class="legend"><span><i class="on"></i>ai exersat</span><span><i class="azi"></i>azi</span></p>${ig}</article>`;
+}
+function insHtml(){
+  const b=INS.map((x,i)=>{const on=st.insigne.includes(x.id);return `<li class="bdg${on?' on':''}" style="--k:${i}"><span>${ico(on?x.ic:'lock')}</span><b>${esc(x.n)}</b><small>${on?'Câștigată':esc(x.d)}</small></li>`}).join('');
+  const t=TEME.map(x=>{const ok=!x.ins||st.insigne.includes(x.ins),need=x.ins&&INS.find(i=>i.id===x.ins);return `<button class="tema${ok?'':' lock'}" type="button" data-tema="${x.id}" aria-pressed="${st.tema===x.id}"><span class="sw">${x.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${esc(x.n)}${ok?'':`<small>${ico('lock')}cu insigna „${esc(need.n)}”</small>`}</span></button>`}).join('');
+  return `<article class="card pc ins rv"><h3>Insignele tale</h3><p class="mute">Ai ${st.insigne.length} din ${INS.length}. Unele insigne deblochează teme noi de culori pentru site.</p><ul class="bd">${b}</ul><p class="kick tk">Teme de culori</p><div class="teme">${t}</div></article>`;
+}
+const motivHtml=()=>`<div class="mgrid">${serieHtml()}${insHtml()}</div>`;
+
+/* ---------- Cardul pentru Instagram (o imagine făcută în browser, fără să trimitem nimic) ---------- */
+let igFile=null;
+const SERIF='"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif',SANS='system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+const CARD={'':['#0d1b5c','#93a8ff','#ff6b78','#d62839','#2346e0'],hartie:['#3b2a1a','#e0a872','#ff8f73','#b5523b','#8a4b1f'],padure:['#0f2a22','#5fcf9a','#ff7a85','#c8394c','#0f7a55'],apus:['#2b1a3a','#d79cff','#ff8a65','#d4492f','#8e3fb5']};
+const P_FLAME='M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.6 3-5.6 3.9-9 2.1 1.5 3 3.4 3.1 5.1 1-.8 1.6-2 1.7-3.3 2.2 1.8 4.3 4.4 4.3 7.2 0 3.4-2.6 6-6.5 6z';
+function cardIG(){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');if(!x)return;
+  const [bg,acc,red,pRed,pPen]=CARD[st.tema]||CARD[''];
+  const ps=progStats(),h=st.hist,ok=h.filter(q=>q.ok).length,nota=ps.M?1+9*ps.P/ps.M:null,n=serie(),T=st.tinta,pct=h.length?Math.round(ok*100/h.length):0;
+  const rr=(X,Y,w,hh,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+hh,r);x.arcTo(X+w,Y+hh,X,Y+hh,r);x.arcTo(X,Y+hh,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(W*.9,H*.08,0,W*.9,H*.08,1000);g.addColorStop(0,acc+'59');g.addColorStop(1,acc+'00');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(0,H,0,0,H,900);g.addColorStop(0,red+'38');g.addColorStop(1,red+'00');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=red;x.beginPath();x.arc(118,150,14,0,7);x.fill();
+  x.fillStyle='#d7defd';x.font=`600 42px ${SANS}`;x.textBaseline='middle';x.fillText('Exersare la română',150,152);
+  x.textBaseline='alphabetic';x.fillStyle='#fff';x.font=`700 86px ${SERIF}`;x.fillText('Mă pregătesc',96,310);x.fillText('de Bac la română',96,404);
+  // foaia de examen
+  x.save();x.translate(W/2,960);x.rotate(-.03);
+  x.shadowColor='rgba(0,0,0,.38)';x.shadowBlur=70;x.shadowOffsetY=28;x.fillStyle='#ffffff';rr(-420,-410,840,860,30);x.fill();
+  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  x.strokeStyle='#e3e8fa';x.lineWidth=3;for(let y=-300;y<=400;y+=62){x.beginPath();x.moveTo(-380,y);x.lineTo(380,y);x.stroke()}
+  x.strokeStyle=pRed+'b0';x.lineWidth=4;x.beginPath();x.moveTo(-300,-410);x.lineTo(-300,450);x.stroke();
+  x.fillStyle='#525a7a';x.font=`600 42px ${SANS}`;x.fillText(nota!=null?'Nota mea estimată':'Grilele mele',-260,-300);
+  const big=nota!=null?fmt(nota,2):pct+'%';
+  x.font=`italic 700 250px ${SERIF}`;const bw=x.measureText(big).width;x.fillStyle=pRed;x.fillText(big,-250,-40);
+  x.strokeStyle=pRed;x.lineWidth=8;x.lineCap='round';x.beginPath();x.ellipse(-250+bw/2,-125,bw/2+70,165,-.06,.35,Math.PI*2+.05);x.stroke();
+  x.fillStyle='#525a7a';x.font=`500 38px ${SANS}`;
+  x.fillText(nota!=null?'la Subiectele I și II, din '+pl(ps.subs.length,'subiect corectat','subiecte corectate'):'corecte din '+pl(h.length,'grilă','grile'),-260,110);
+  if(T){
+    x.fillStyle=pPen;x.font=`italic 700 60px ${SERIF}`;x.fillText('Ținta mea: '+T,-260,235);
+    if(nota!=null&&nota+1e-9>=T){
+      x.save();x.translate(235,250);x.rotate(-.22);x.strokeStyle=pRed;x.fillStyle=pRed;x.lineWidth=8;
+      x.beginPath();x.arc(0,0,125,0,7);x.stroke();x.lineWidth=3;x.beginPath();x.arc(0,0,108,0,7);x.stroke();
+      x.textAlign='center';x.font=`700 30px ${SANS}`;x.fillText('ȚINTA',0,-42);x.font=`italic 700 86px ${SERIF}`;x.fillText(String(T),0,34);x.font=`700 30px ${SANS}`;x.fillText('ATINSĂ',0,80);x.restore();
+    }
+  }
+  x.restore();
+  // bulinele de jos
+  const chips=[[P_FLAME,pl(n,'zi','zile')+' la rând'],[null,pl(st.insigne.length,'insignă','insigne')]];
+  if(nota!=null&&h.length)chips.push([null,pct+'% grile corecte']);
+  x.font=`600 38px ${SANS}`;
+  const cw=chips.map(([p,t])=>x.measureText(t).width+(p?110:56)),gap=22;
+  let rows=[[]],rw=[0];for(let i=0;i<chips.length;i++){const r=rows.length-1;if(rw[r]&&rw[r]+gap+cw[i]>W-160){rows.push([]);rw.push(0)}rows[rows.length-1].push(i);rw[rows.length-1]+=(rw[rows.length-1]?gap:0)+cw[i]}
+  let cy=1520;
+  rows.forEach((row,ri)=>{let cx=(W-rw[ri])/2;for(const i of row){const [p,t]=chips[i];x.fillStyle='rgba(255,255,255,.09)';rr(cx,cy,cw[i],92,46);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;x.stroke();
+    let tx=cx+28;if(p){x.save();x.translate(cx+26,cy+18);x.scale(2.4,2.4);x.fillStyle=red;x.fill(new Path2D(p));x.restore();tx=cx+84}
+    x.fillStyle='#fff';x.textBaseline='middle';x.fillText(t,tx,cy+48);x.textBaseline='alphabetic';cx+=cw[i]+gap}cy+=114});
+  x.textAlign='center';x.fillStyle='#d7defd';x.font=`600 40px ${SANS}`;x.fillText('Exersează și tu, gratuit:',W/2,1780);
+  x.fillStyle='#fff';x.font=`700 60px ${SERIF}`;x.fillText('exersare-bac.netlify.app',W/2,1856);
+  const url=c.toDataURL('image/png');$('ig-img').src=url;$('ig-dl').href=url;
+  igFile=null;$('ig-share').hidden=true;
+  if(c.toBlob&&window.File&&navigator.canShare)c.toBlob(b=>{if(!b)return;try{const f=new File([b],'exersare-bac.png',{type:'image/png'});if(navigator.canShare({files:[f]})){igFile=f;$('ig-share').hidden=false}}catch(e){}},'image/png');
+  const d=$('ig');if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}
+}
+
+/* ---------- Bara de jos, pe telefon ---------- */
+let bnavGata=false;
+function bnavSet(v,instant){
+  const ind=$('bn-ind');let k=-1;
+  $('bnav').querySelectorAll('a').forEach((l,i)=>{const on=l.dataset.v===v;l.classList.toggle('on',on);if(on){k=i;l.setAttribute('aria-current','page')}else l.removeAttribute('aria-current')});
+  ind.hidden=k<0;if(k<0)return;
+  if(instant||!anim)ind.style.transition='none';
+  ind.style.setProperty('--i',k); // poziția vine din CSS (o coloană din 4), nu din măsurători: nu se mai strâmbă
+  if(instant||!anim){void ind.offsetWidth;ind.style.transition=''}
 }
 
 /* ---------- Navigare ---------- */
@@ -679,6 +1213,9 @@ function route(){
   const v=h.startsWith('l-')?'invata':VIEWS.includes(h)?h:'grila';
   for(const x of VIEWS){$('v-'+x).hidden=x!==v;const t=$('t-'+x);if(x===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
   if(v==='progres')renderProg();
+  if(v==='invata')renderRings(v!==curView);
+  if(v==='grila'&&$('gz').dataset.zi!==azi())renderGZ();
+  bnavSet(v,!bnavGata);bnavGata=true;
   if(v!==curView){replay($('v-'+v),'vin');curView=v}
   const el=h.startsWith('l-')?$(h):null;
   if(el)el.scrollIntoView();else window.scrollTo(0,0);
@@ -687,7 +1224,7 @@ function setBig(b){st.big=b;document.documentElement.classList.toggle('big',b);f
 const TF=['clasic','modern','usor'];
 function setTF(f){if(!TF.includes(f))f='clasic';st.tf=f;const c=document.documentElement.classList;for(const x of TF)c.toggle('tf-'+x,x===f);for(const b of document.querySelectorAll('[data-tf]'))b.setAttribute('aria-pressed',String(b.dataset.tf===f))}
 
-/* ---------- Cont (opțional): nume + parolă, fără email ---------- */
+/* ---------- Cont (opțional): nume + parolă; emailul e opțional și se păstrează doar ca amprentă ---------- */
 let booted=false,syncT=0,syncing=false,syncAgain=false,gen=0,syncSt='',accView='',accMsg='',accKey='',outArmed=false,toastT=0;
 const conectat=()=>!!(acc&&acc.token);
 function accLoad(){
@@ -701,16 +1238,21 @@ function accApi(method,body){
   const o={method,headers:{}};
   if(conectat())o.headers.authorization='Bearer '+acc.token;
   if(body!==undefined){o.headers['content-type']='application/json';o.body=JSON.stringify(body)}
-  return api('cont',o);
+  return api(method==='POST'?'/api/intrare':'cont',o); // intrarea are limită de cereri; salvarea progresului nu
 }
-const SYNC=['hist','ans','rev','pts','ai','cod','mi','cat'];
+const SYNC=['hist','ans','rev','pts','ai','cod','mi','cat','tinta','zile','insigne','tema','gz'];
 function syncData(){const o={};for(const k of SYNC)o[k]=st[k];o.hist=st.hist.slice(-3000);return o}
 const plin=o=>!!o&&typeof o==='object'&&Object.values(o).some(v=>v!==''&&v!=null&&v!==false);
 function unite(a,b){ // a câștigă când amândouă au ceva la același subiect
   const r={};
   for(const k of ['ans','rev','pts','ai']){const A=a[k]||{},B=b[k]||{};r[k]={};for(const i of new Set([...Object.keys(A),...Object.keys(B)]))r[k][i]=k==='rev'?!!(A[i]||B[i]):(plin(A[i])?A[i]:B[i])}
   r.hist=(a.hist||[]).length>=(b.hist||[]).length?a.hist:b.hist;
-  r.cod=a.cod||b.cod;r.mi=Number.isInteger(a.mi)?a.mi:b.mi;r.cat=a.cat||b.cat;
+  r.cod=a.cod||b.cod;r.mi=Number.isInteger(a.mi)?a.mi:b.mi;r.cat=a.cat||b.cat;r.tinta=a.tinta||b.tinta||0;
+  const arr=v=>Array.isArray(v)?v:[];
+  r.zile=[...new Set([...arr(a.zile),...arr(b.zile)])].sort().slice(-400); // zilele și insignele se adună de pe toate dispozitivele
+  r.insigne=[...new Set([...arr(a.insigne),...arr(b.insigne)])];
+  r.tema=a.tema||b.tema||'';
+  const ga=a.gz&&a.gz.zi||'',gb=b.gz&&b.gz.zi||'';r.gz=ga>=gb?a.gz:b.gz;
   return r;
 }
 const markPend=()=>{try{progStore().setItem(PEND,'1')}catch(e){}};
@@ -737,8 +1279,10 @@ async function push(){
 async function flush(){while(syncing)await new Promise(r=>setTimeout(r,120));return push()}
 function renderAll(oldCod){
   if(st.cod!==oldCod)st.ramase=null;
+  setTema(st.tema);renderGZ();renderRings();
   renderChips();renderTally();renderModel();renderAI();if(curView==='progres')renderProg();saveNow();
   if(st.cod&&st.cod!==oldCod)aiCheck();
+  verificaInsigne();
 }
 async function accResume(){
   setSync('load');
@@ -746,7 +1290,7 @@ async function accResume(){
   if(!conectat())return;
   if(r&&r.status===401){accDrop('Sesiunea ta a expirat. Intră din nou în cont.');return}
   if(!r||!r.ok){setSync('err','Nu am putut încărca progresul din cont (fără internet?). Mai încerc. Ce lucrezi acum nu se pierde.');setTimeout(accResume,30000);return}
-  acc.nume=r.j.nume||acc.nume;accStore(acc);
+  acc.nume=r.j.nume||acc.nume;acc.areEmail=!!r.j.areEmail;accStore(acc);
   const srv=r.j.date,pend=hasPend(),old=st.cod;
   if(srv&&typeof srv==='object')applyState(pend?unite(syncData(),srv):srv);
   accReady=true;renderAll(old);renderAccBtn();
@@ -755,7 +1299,7 @@ async function accResume(){
 async function accStart(j,tine){
   const pend=hasPend(),local=syncData(),old=st.cod;
   try{localStorage.setItem(ALES,'1')}catch(e){}
-  acc={nume:j.nume,token:j.token,tine};accStore(acc);accReady=false;
+  acc={nume:j.nume,token:j.token,tine,areEmail:!!j.areEmail};accStore(acc);accReady=false;
   if(!tine)try{localStorage.removeItem(KEY);localStorage.removeItem(PEND)}catch(e){} // pe un calculator comun nu rămâne nimic după ce închizi browserul
   renderAccBtn();setSync('load');
   let r=null;try{r=await accApi('GET')}catch(e){}
@@ -770,7 +1314,7 @@ function accClearLocal(){
   clearTimeout(syncT);
   try{for(const s of [localStorage,sessionStorage]){s.removeItem(KEY);s.removeItem(PEND)}}catch(e){}
   const old=st.cod;acc=null;accReady=false;accStore(null);setSync('');
-  st.hist=[];st.ans={};st.rev={};st.pts={};st.ai={};st.cod='';st.mi=0;aiMsg('');
+  st.hist=[];st.ans={};st.rev={};st.pts={};st.ai={};st.cod='';st.mi=0;st.tinta=0;st.zile=[];st.insigne=[];st.tema='';st.gz=null;aiMsg('');
   renderAll(old);renderAccBtn();
 }
 async function accOut(b){
@@ -796,7 +1340,9 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clear
 
 const fld=(n,l,t,ac,hint,extra='')=>`<label class="acc-f"><span>${l}</span>${t==='password'
   ?`<span class="pw"><input name="${n}" type="password" autocomplete="${ac}" maxlength="128" required><button type="button" class="pw-t" aria-label="Arată parola" aria-pressed="false">Arată</button></span>`
-  :`<input name="${n}" type="text" autocomplete="${ac}" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" required${extra}>`}${hint?`<small>${hint}</small>`:''}</label>`;
+  :t==='email'?`<input name="${n}" type="email" inputmode="email" autocomplete="${ac}" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254"${extra}>` // emailul e mereu opțional
+  :`<input name="${n}" type="text" autocomplete="${ac}" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254" required${extra}>`}${hint?`<small>${hint}</small>`:''}</label>`;
+const EMAIL_HINT='Ca să poți intra și cu emailul, dacă uiți numele. Nu-l putem citi nici noi: păstrăm doar o amprentă a lui. Nu-ți trimitem nimic.';
 const TINE='<label class="acc-chk"><input type="checkbox" name="tine" checked><span>Ține-mă minte pe acest dispozitiv<small>Nu bifa pe un calculator folosit de mai mulți, de exemplu la școală.</small></span></label>';
 const ERR='<p class="acc-err" role="alert"></p>';
 const ICON='<svg class="acc-art" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--oksoft)"/><rect x="19" y="14" width="26" height="34" rx="4" fill="var(--paper)" stroke="var(--pen)" stroke-width="2.2"/><path d="M24 23h16M24 29h16M24 35h10" stroke="var(--line)" stroke-width="2.4" stroke-linecap="round"/><circle cx="44" cy="44" r="9" fill="var(--red)"/><path d="m40 44 3 3 5-6" fill="none" stroke="var(--onpen)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -806,16 +1352,16 @@ function renderAcc(){
     alege:()=>`${ICON}<h2 id="acc-t">Bun venit!</h2><p class="acc-lead">Ai cont pe site? Cu un cont, progresul tău se salvează: răspunsurile, notele, grilele și codul de corectare. Îl găsești pe orice telefon sau calculator.</p>
       <div class="acc-choices"><button class="btn" type="button" data-av="intra">Am cont, intru</button><button class="btn ghost" type="button" data-av="nou">Îmi fac cont</button></div>
       <button class="linkbtn acc-skip" type="button" data-av="fara">Continuă fără cont</button>
-      <p class="acc-note">Contul e gratuit și opțional. Nu cerem email și nici numele tău real.</p>`,
+      <p class="acc-note">Contul e gratuit și opțional. Nu cerem numele tău real, iar emailul e opțional.</p>`,
     intra:()=>`<h2 id="acc-t">Intră în cont</h2>${info}
-      <form id="f-intra" class="acc-form" novalidate>${fld('nume','Nume de utilizator','text','username')}${fld('parola','Parola','password','current-password')}${TINE}${ERR}<button class="btn acc-go">Intră în cont</button></form>
+      <form id="f-intra" class="acc-form" novalidate>${fld('nume','Numele de utilizator sau emailul','text','username')}${fld('parola','Parola','password','current-password')}${TINE}${ERR}<button class="btn acc-go">Intră în cont</button></form>
       <p class="acc-links"><button type="button" class="linkbtn" data-av="uitat">Am uitat parola</button><button type="button" class="linkbtn" data-av="nou">Nu ai cont? Fă-ți unul</button></p>`,
-    nou:()=>`<h2 id="acc-t">Fă-ți cont</h2><p class="acc-lead">Fără email, fără numele tău real. Ce ai lucrat deja pe acest dispozitiv se mută în cont.</p>
-      <form id="f-nou" class="acc-form" novalidate>${fld('nume','Alege un nume de utilizator','text','username','3–24 de caractere: litere fără diacritice, cifre, punct, minus. Nu folosi numele tău real.')}${fld('parola','Alege o parolă','password','new-password','Minimum 8 caractere.')}${fld('parola2','Scrie parola încă o dată','password','new-password')}${TINE}${ERR}<button class="btn acc-go">Îmi fac cont</button></form>
+    nou:()=>`<h2 id="acc-t">Fă-ți cont</h2><p class="acc-lead">Fără numele tău real. Ce ai lucrat deja pe acest dispozitiv se mută în cont.</p>
+      <form id="f-nou" class="acc-form" novalidate>${fld('nume','Alege un nume de utilizator','text','username','3–24 de caractere: litere fără diacritice, cifre, punct, minus. Nu folosi numele tău real.')}${fld('email','Emailul tău (opțional)','email','email',EMAIL_HINT)}${fld('parola','Alege o parolă','password','new-password','Minimum 8 caractere.')}${fld('parola2','Scrie parola încă o dată','password','new-password')}${TINE}${ERR}<button class="btn acc-go">Îmi fac cont</button></form>
       <p class="acc-links"><button type="button" class="linkbtn" data-av="intra">Ai deja cont? Intră</button></p>`,
     uitat:()=>`<h2 id="acc-t">Ai uitat parola?</h2><p class="acc-lead">Scrie cheia de recuperare primită când ți-ai făcut contul și alege o parolă nouă.</p>
-      <form id="f-uitat" class="acc-form" novalidate>${fld('nume','Nume de utilizator','text','username')}${fld('cheie','Cheia de recuperare','text','off','Arată așa: ABCD-EFGH-JKLM-NPQR',' placeholder="XXXX-XXXX-XXXX-XXXX"')}${fld('parola','Parola nouă','password','new-password','Minimum 8 caractere.')}${fld('parola2','Scrie parola nouă încă o dată','password','new-password')}${TINE}${ERR}<button class="btn acc-go">Schimbă parola și intră</button></form>
-      <p class="acc-note">Nu cerem email, ca să rămâi anonim. De aceea, fără cheie nu putem recupera contul. Poți face oricând un cont nou.</p>
+      <form id="f-uitat" class="acc-form" novalidate>${fld('nume','Numele de utilizator sau emailul','text','username')}${fld('cheie','Cheia de recuperare','text','off','Arată așa: ABCD-EFGH-JKLM-NPQR',' placeholder="XXXX-XXXX-XXXX-XXXX"')}${fld('parola','Parola nouă','password','new-password','Minimum 8 caractere.')}${fld('parola2','Scrie parola nouă încă o dată','password','new-password')}${TINE}${ERR}<button class="btn acc-go">Schimbă parola și intră</button></form>
+      <p class="acc-note">Nu trimitem emailuri, ca să rămâi anonim. De aceea, fără cheie nu putem recupera contul. Poți face oricând un cont nou.</p>
       <p class="acc-links"><button type="button" class="linkbtn" data-av="intra">Înapoi la intrare</button></p>`,
     cheie:()=>`<h2 id="acc-t">Notează cheia de recuperare</h2>${info}<p class="acc-lead">Cu ea îți schimbi parola dacă o uiți. O vezi doar acum: scrie-o pe o foaie sau fă-i o poză.</p>
       <p class="acc-key" id="acc-key">${esc(accKey)}</p>
@@ -825,6 +1371,7 @@ function renderAcc(){
     cont:()=>`<h2 id="acc-t">Contul tău</h2>${info}
       <div class="acc-me"><span class="acc-av" aria-hidden="true">${esc(acc.nume.charAt(0).toUpperCase())}</span><div><b>${esc(acc.nume)}</b><small id="acc-sync">${esc(syncText())}</small></div></div>
       <p class="acc-note">${acc.tine?'Rămâi conectat pe acest dispozitiv.':'Ieși automat din cont când închizi browserul.'} Progresul se salvează singur, cât lucrezi.</p>
+      <details class="acc-sec"><summary>${acc.areEmail?'Emailul de intrare':'Pune un email, ca să nu uiți numele'}</summary><form id="f-email" class="acc-form" novalidate><p class="acc-note">${acc.areEmail?'Poți intra și cu emailul. Scrie altul ca să-l schimbi, sau lasă câmpul gol ca să-l scoți.':'Cu un email poți intra și dacă uiți numele.'} Nu-l putem citi nici noi și nu-ți trimitem nimic.</p>${fld('email',acc.areEmail?'Emailul nou (gol = îl scoți)':'Emailul tău','email','email')}${fld('parola','Parola','password','current-password')}${ERR}<button class="btn">${acc.areEmail?'Salvează':'Pune emailul'}</button></form></details>
       <details class="acc-sec"><summary>Schimbă parola</summary><form id="f-parola" class="acc-form" novalidate>${fld('parola','Parola de acum','password','current-password')}${fld('parolaNoua','Parola nouă','password','new-password','Minimum 8 caractere.')}${fld('parola2','Scrie parola nouă încă o dată','password','new-password')}${ERR}<button class="btn">Schimbă parola</button></form></details>
       <details class="acc-sec"><summary>Fă o cheie de recuperare nouă</summary><form id="f-cheie" class="acc-form" novalidate><p class="acc-note">Dacă ai pierdut cheia, fă una nouă. Cea veche nu mai merge.</p>${fld('parola','Parola','password','current-password')}${ERR}<button class="btn">Fă o cheie nouă</button></form></details>
       <details class="acc-sec danger"><summary>Șterge contul</summary><form id="f-sterge" class="acc-form" novalidate><p class="acc-note">Se șterg contul și tot progresul salvat în el. Nu se mai poate recupera.</p>${fld('parola','Parola','password','current-password')}${ERR}<button class="btn red">Șterge contul definitiv</button></form></details>
@@ -846,16 +1393,19 @@ function canClose(){
   return true;
 }
 const markAles=()=>{try{localStorage.setItem(ALES,'1')}catch(e){}};
-const NUMERE=/^[A-Za-z0-9][A-Za-z0-9._-]{2,23}$/;
+const NUMERE=/^[A-Za-z0-9][A-Za-z0-9._-]{2,23}$/,EMAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 async function accSubmit(f){
   const d=Object.fromEntries(new FormData(f)),err=f.querySelector('.acc-err'),btn=f.querySelector('button:not([type=button])'),lbl=btn.textContent;
   const nume=String(d.nume||'').trim(),tine=!!d.tine;
   const fail=m=>{err.textContent=m;btn.disabled=false;btn.textContent=lbl;return false};
   err.textContent='';
+  const email=String(d.email||'').trim();
   if(['f-intra','f-nou','f-uitat'].includes(f.id)){
-    if(!nume)return fail('Scrie numele de utilizator.');
+    if(!nume)return fail(f.id==='f-nou'?'Scrie numele de utilizator.':'Scrie numele de utilizator sau emailul.');
     if(f.id==='f-nou'&&!NUMERE.test(nume))return fail('Numele trebuie să aibă 3–24 de caractere: litere fără diacritice, cifre, punct, minus sau _ (fără spații).');
   }
+  if(email&&!EMAILRE.test(email))return fail('Emailul nu pare scris corect. Verifică-l'+(f.id==='f-nou'?' sau lasă câmpul gol.':'.'));
+  if(f.id==='f-email'&&!email&&!acc.areEmail)return fail('Scrie emailul.');
   if(f.id==='f-uitat'&&String(d.cheie||'').replace(/[^0-9A-Za-z]/g,'').length!==16)return fail('Cheia are 16 caractere, de forma XXXX-XXXX-XXXX-XXXX.');
   const nou=f.id==='f-parola'?d.parolaNoua:d.parola;
   if(!String(d.parola||'')&&f.id!=='f-nou')return fail('Scrie parola.');
@@ -863,7 +1413,7 @@ async function accSubmit(f){
     if(String(nou||'').length<8)return fail('Parola nouă trebuie să aibă cel puțin 8 caractere.');
     if(nou!==d.parola2)return fail('Parolele nu sunt la fel. Scrie-le din nou.');
   }
-  const body={'f-intra':{actiune:'conectare',nume,parola:d.parola,tine},'f-nou':{actiune:'inregistrare',nume,parola:d.parola,tine},'f-uitat':{actiune:'recuperare',nume,cheie:d.cheie,parola:d.parola,tine},'f-parola':{actiune:'parola',parola:d.parola,parolaNoua:d.parolaNoua},'f-cheie':{actiune:'cheie',parola:d.parola},'f-sterge':{actiune:'sterge',parola:d.parola}}[f.id];
+  const body={'f-intra':{actiune:'conectare',nume,parola:d.parola,tine},'f-nou':{actiune:'inregistrare',nume,email,parola:d.parola,tine},'f-email':{actiune:'email',email,parola:d.parola},'f-uitat':{actiune:'recuperare',nume,cheie:d.cheie,parola:d.parola,tine},'f-parola':{actiune:'parola',parola:d.parola,parolaNoua:d.parolaNoua},'f-cheie':{actiune:'cheie',parola:d.parola},'f-sterge':{actiune:'sterge',parola:d.parola}}[f.id];
   if(!body)return;
   btn.disabled=true;btn.textContent='Se verifică…';
   let r;try{r=await accApi('POST',body)}catch(e){return fail('Nu am putut ajunge la server. Verifică internetul și mai încearcă.')}
@@ -874,6 +1424,7 @@ async function accSubmit(f){
   else if(f.id==='f-uitat'){accKey=j.cheie;accOpen('cheie','Gata, parola e schimbată și ești în cont. Ai primit și o cheie nouă; cea veche nu mai merge.');accStart(j,tine)}
   else if(f.id==='f-parola'){acc.token=j.token;accStore(acc);accOpen('cont','Parola e schimbată. Pe celelalte dispozitive va trebui să intri din nou.')}
   else if(f.id==='f-cheie'){accKey=j.cheie;accOpen('cheie')}
+  else if(f.id==='f-email'){acc.areEmail=!!j.areEmail;accOpen('cont',j.areEmail?'Gata! De acum poți intra și cu emailul.':'Emailul a fost scos. Intri doar cu numele.')}
   else if(f.id==='f-sterge'){accClearLocal();accClose();toast('Contul și progresul din el au fost șterse.')}
 }
 
@@ -887,27 +1438,46 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)ans
 $('next').addEventListener('click',next);
 $('reset').addEventListener('click',()=>{if(!resetArmed){resetArmed=1;$('reset').textContent='Sigur? Apasă încă o dată';setTimeout(()=>{resetArmed=0;$('reset').textContent='Ia scorul de la zero'},4000);return}resetArmed=0;$('reset').textContent='Ia scorul de la zero';st.hist=[];renderTally();save()});
 document.addEventListener('keydown',e=>{
-  if($('v-grila').hidden||$('acc').open||e.target.closest('textarea,input,select,dialog')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('v-grila').hidden||$('acc').open||$('ig').open||e.target.closest('textarea,input,select,dialog')||e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key.toLowerCase();let i='1234'.indexOf(k);if(i<0)i='abcd'.indexOf(k);
   if(k.length===1&&i>=0&&i<st.cur.o.length&&st.picked===null){answer(i);e.preventDefault()}
   else if(e.key==='Enter'&&st.picked!==null&&!e.target.closest('button,a')){next();e.preventDefault()}
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.id){sub('ans')[t.dataset.id]=t.value;cnt(t.dataset.id);pickUpd();save()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.p){const P=sub('pts');if(t.value==='')delete P[t.dataset.p];else P[t.dataset.p]=Number(t.value);renderRev();pickUpd();save()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.id){sub('ans')[t.dataset.id]=t.value;cnt(t.dataset.id);pickUpd();save();numara('subiect');ziActiva()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.p){const P=sub('pts');if(t.value==='')delete P[t.dataset.p];else P[t.dataset.p]=Number(t.value);renderRev();pickUpd();save();ziActiva();verificaInsigne()}});
 $('msel').addEventListener('change',()=>goModel(+$('msel').value));
 $('mprev').addEventListener('click',()=>goModel(st.mi-1));
 $('mnext').addEventListener('click',()=>goModel(st.mi+1));
 $('mrand').addEventListener('click',randModel);
 $('print').addEventListener('click',()=>window.print());
-$('prog').addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(!b)return;goModel(+b.dataset.gm);location.hash='#subiecte'});
+$('prog').addEventListener('click',e=>{
+  const t=e.target.closest('[data-tinta]');
+  if(t){const n=+t.dataset.tinta;st.tinta=st.tinta===n?0:n;save();renderProg(true);renderRev();renderAIGrades();verificaInsigne();const f=$('prog').querySelector(`[data-tinta="${n}"]`);if(f)f.focus({preventScroll:true});return} // apeși iar pe aceeași notă = scoți ținta
+  const tm=e.target.closest('button[data-tema]'); // nu „[data-tema]” simplu: îl are și <html> când e aleasă o temă
+  if(tm){
+    const th=TEME.find(x=>x.id===tm.dataset.tema);if(!th)return;
+    if(th.ins&&!st.insigne.includes(th.ins)){toast('Tema „'+th.n+'” se deblochează cu insigna „'+INS.find(i=>i.id===th.ins).n+'”.');return}
+    setTema(th.id);save();renderProg(true);const f=$('prog').querySelector(`[data-tema="${th.id}"]`);if(f)f.focus({preventScroll:true});return;
+  }
+  if(e.target.closest('[data-ig]')){cardIG();return}
+  const b=e.target.closest('[data-gm]');if(!b)return;goModel(+b.dataset.gm);location.hash='#subiecte'});
+$('modbtn').addEventListener('click',()=>{setMod(esteNoapte()?'zi':'noapte');save()});
+$('gz').addEventListener('click',e=>{const b=e.target.closest('[data-gz]');if(b&&!b.disabled)gzAnswer(+b.dataset.gz)});
+$('pn-b').addEventListener('click',penitaSfat);
+$('ig-x').addEventListener('click',()=>$('ig').close());
+$('ig').addEventListener('click',e=>{const d=$('ig');if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+$('ig-share').addEventListener('click',async()=>{if(!igFile)return;try{await navigator.share({files:[igFile],title:'Exersare la română'})}catch(e){}});
+{const nlb=()=>document.documentElement.classList.toggle('nlb',!!document.getElementById('nl-badge-frame'));nlb();new MutationObserver(nlb).observe(document.body,{childList:true})} // insigna „Powered by Netlify” stă jos în dreapta: bara de jos urcă deasupra ei
 $('rev').addEventListener('click',()=>{st.rev[st.mi]=!st.rev[st.mi];renderRev();save()});
 $('clear').addEventListener('click',()=>{
   if(!clearArmed){clearArmed=1;$('clear').textContent='Sigur? Apasă încă o dată';setTimeout(()=>{clearArmed=0;$('clear').textContent='Șterge răspunsurile'},4000);return}
   clearArmed=0;$('clear').textContent='Șterge răspunsurile';st.ans[st.mi]={};st.pts[st.mi]={};st.rev[st.mi]=false;delete st.ai[st.mi];aiMsg('');renderModel();save();
 });
 $('ai-act').addEventListener('click',e=>{
+  if(e.target.closest('#ai-pay')){numara('plata');return}
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='ai-go')aiGrade();
+  if(b.id==='ai-soon'){numara('plata');aiMsg('Corectarea cu AI se deschide în curând. Mulțumim că vrei s-o încerci! Până atunci, apasă „Arată baremul și răspunsurile” și compară-ți răspunsurile cu cele model.')}
+  else if(b.id==='ai-go')aiGrade();
   else if(b.id==='ai-use')aiUse();
   else if(b.id==='ai-out'){st.cod='';st.ramase=null;aiMsg('');renderAI();save()}
 });
@@ -962,8 +1532,9 @@ const s=load();
 applyState(s);
 st.queue=Array.isArray(s.queue)?s.queue.filter(okQ):[];
 if(okQ(s.cur)){st.cur=s.cur;st.picked=Number.isInteger(s.picked)?s.picked:null}
-setBig(s.big===true);setTF(s.tf);
-$('n-grile').dataset.count=BANK.length;$('n-subiecte').dataset.count=MODELS.length;
+setBig(s.big===true);setTF(s.tf);setMod(st.mod);setTema(st.tema);fundal.start();
+for(const l of document.querySelectorAll('.lesson'))l.querySelectorAll('b').forEach((b,i)=>b.style.setProperty('--i',i)); // markerul trece pe rând peste cuvintele cheie
+$('n-grile').dataset.count=BANK.length;$('n-subiecte').dataset.count=MODELS.length;$('n-lectii').dataset.count=LECTII.length;
 $('n-subiecte').nextSibling.textContent=de(MODELS.length)+'subiecte complete';
 for(const b of document.querySelectorAll('[data-count]'))countUp(b,+b.dataset.count);
 for(const el of document.querySelectorAll('.lesson,.lead,.lnav,.chips,.sheet,.tally,.foot p,#ai,.sticky,.mtitle,.intro'))el.classList.add('rv');
@@ -972,11 +1543,15 @@ reveal(document);
 if(CONFIG.linkDonatie){$('don').hidden=false;$('don').innerHTML=`Îți place site-ul? <a href="${esc(CONFIG.linkDonatie)}" rel="noopener">Ajută-l să rămână gratuit</a>.`}
 renderChips();renderTally();
 if(st.cur)renderQ();else{st.queue=shuffle(BANK);next()}
+renderGZ();renderRings();penita(SFATURI[pnI]);bacZile();
 renderModel();renderAI();route();renderAccBtn();
+verificaInsigne();
 const plata=new URLSearchParams(location.search).get('plata');
 if(plata){history.replaceState(null,'',location.pathname+'#subiecte');route();aiActivate(plata)}
 else aiCheck();
 booted=true;
+numara('vizita');
+if(!STAT_OFF)try{if(!localStorage.getItem(VAZUT)){localStorage.setItem(VAZUT,'1');numara('nou')}}catch(e){}
 if(acc)accResume();
 else if(!plata&&!localStorage.getItem(ALES))accOpen('alege');
 }

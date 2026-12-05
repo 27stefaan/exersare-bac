@@ -81,14 +81,15 @@ SUBIECTUL AL II-LEA. Cerința: ${M.ii.cer}
 Textul:
 ${M.ii.titlu ? M.ii.titlu + '\n' : ''}${M.ii.text}
 
-BAREM:
-A1 (6p): 2 x 3p, sensul din context corect al fiecărei secvențe.
-A2 (6p): mențiune corectă, din paragraful cerut: 6p; vagă sau parțială: 3p.
-A3 (6p): 2 x 3p, câte 3p pentru fiecare element corect.
-A4 (6p): explicare adecvată, cu justificare din text: 6p; schematică: 3p.
-A5 (6p): prezentare adecvată 4p (schematică 2p) + încadrarea în 30–50 de cuvinte 2p.
-B (20p): opinie clară 2p; enunțarea a două argumente 2p; dezvoltarea argumentelor 6p (2 x 3p; unul cu raportare la fragment, celălalt la experiența personală sau culturală); concluzie 2p; conectori în argumentare 2p; normele de exprimare 2p; ortografie și punctuație 2p; minimum 150 de cuvinte 2p.
-II (10p): conținut 6p (adecvat cerinței, cu exemple sau citate din text: 6p; schematic: 3p; sub 50 de cuvinte, cel mult 3p); redactare 4p: limbă literară 1p, logica ideilor 1p, ortografie 1p, punctuație 1p.
+BAREM (după modelul oficial pentru Bac 2027):
+A1 (6p): 2p + 2p, sensul din text corect al fiecărui cuvânt sau secvențe; 1p răspunsul formulat în enunț (propoziție completă); 1p exprimare, ortografie și punctuație.
+A2 (6p): mențiunea corectă, cu informațiile din text 4p; 1p răspuns formulat în enunț; 1p exprimare, ortografie și punctuație.
+A3 (6p): 2p + 2p (fie cele două elemente cerute, fie 2p pentru ce se cere să precizeze, de exemplu atitudinea sau trăsătura, și 2p pentru justificarea cu o secvență semnificativă din text); 1p răspuns formulat în enunț; 1p exprimare, ortografie și punctuație.
+A4 (6p): 2p motivul sau ideea cerută; 2p explicarea ei, cu raportare la text (încercare de explicare, schematică: 1p); 1p răspuns formulat în enunț; 1p exprimare, ortografie și punctuație.
+A5 (6p): 2p + 2p conținutul prezentării, adecvat cerinței și textului (prezentare schematică: 1p pentru partea respectivă); 1p încadrarea în 30–50 de cuvinte; 1p exprimare, ortografie și punctuație.
+La A1–A5, punctul pentru enunț și punctul pentru exprimare se dau doar dacă răspunsul tratează cerința, chiar dacă nu este complet corect.
+B (20p): formularea opiniei 1p; enunțarea a două argumente 2 x 2p; dezvoltarea argumentelor 2 x 2p; valorificarea fragmentului dat 3p (simpla citare, fără comentariu: 1p) și a experienței personale sau culturale 1p; concluzie 1p; conectori în argumentare 2p; limbă literară 1p; ortografie și punctuație 1p; așezare în pagină 1p; minimum 150 de cuvinte 1p.
+II (10p): conținut 6p: 2p pentru elementul principal cerut, numit clar (de exemplu tipul perspectivei narative, tema, tipul relației sau rolul notațiilor) și 4p pentru prezentarea lui cu exemple sau citate din text (prezentare ezitantă: 2p; fără raportare la text: 1p); redactare 4p: limbă literară 1p, logica înlănțuirii ideilor 1p, ortografie 1p, punctuație 1p; punctele de redactare se dau doar dacă răspunsul are minimum 50 de cuvinte.
 
 RĂSPUNSURILE ELEVULUI:
 ${rasp}

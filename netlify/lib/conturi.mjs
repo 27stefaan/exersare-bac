@@ -1,10 +1,13 @@
-// Conturi opționale: doar nume de utilizator și parolă, fără email (ca elevii să rămână anonimi).
-// Parola uitată se schimbă cu cheia de recuperare primită la înscriere.
+// Conturi opționale: nume de utilizator și parolă. Emailul e opțional și servește doar ca să poți intra cu el
+// dacă uiți numele. Nu salvăm emailul: păstrăm doar o amprentă a lui, din care nu se poate citi.
+// Nu trimitem emailuri. Parola uitată se schimbă cu cheia de recuperare primită la înscriere.
 // Parolele și cheile nu se salvează niciodată: păstrăm doar o amprentă (PBKDF2-SHA256) din care nu se pot afla.
 // Nu depinde de Netlify: primește magazinul de date (store), ca să poată fi testată și în afara serverului.
 
 const LITERE = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 export const ITERATII = 310000;
+export const ITERATII_EMAIL = 100000;  // amprenta emailului: lentă, ca să nu poată fi ghicită ușor
+const SARE_EMAIL = 'exersare-bac/email/v1'; // aceeași pentru toți, ca să putem găsi contul după email
 const ZI = 86400000;
 const DURATA_SCURTA = ZI / 2;     // „nu ține minte”: 12 ore (și se uită oricum când închizi browserul)
 const DURATA_LUNGA = 60 * ZI;     // „ține-mă minte”: 60 de zile, prelungite cât folosești site-ul
@@ -21,6 +24,9 @@ const aleator = n => { const b = new Uint8Array(n); globalThis.crypto.getRandomV
 export const normalizeazaNume = s => String(s || '').trim().toLowerCase();
 export const numeValid = id => /^[a-z0-9][a-z0-9._-]{2,23}$/.test(id);
 const parolaValida = p => typeof p === 'string' && p.length >= 8 && p.length <= 128;
+export const normalizeazaEmail = s => String(s || '').trim().toLowerCase();
+export const emailValid = e => e.length >= 6 && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const MESAJ_EMAIL = 'Emailul nu pare scris corect. Verifică-l sau lasă câmpul gol.';
 const cheieCurata = s => {
   const c = String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
   return c.length === 16 ? c.match(/.{4}/g).join('-') : '';
@@ -36,6 +42,22 @@ async function amprenta(secret, sare, iter) {
   return b64(new Uint8Array(bits));
 }
 async function sha(s) { return b64(new Uint8Array(await subtle().digest('SHA-256', enc.encode(s)))); }
+const amprentaEmail = (e, iterEmail) => amprenta(e, SARE_EMAIL, iterEmail);
+
+// Găsește contul după nume sau după email (dacă textul are „@”).
+async function gaseste(store, ident, iterEmail) {
+  const s = String(ident || '').trim();
+  if (s.includes('@')) {
+    const e = normalizeazaEmail(s);
+    if (!emailValid(e)) return null;
+    const eh = await amprentaEmail(e, iterEmail);
+    const x = await store.get('email:' + eh, { type: 'json' });
+    const u = x && numeValid(x.id) ? await store.get('user:' + x.id, { type: 'json' }) : null;
+    return u && u.eh === eh ? u : null;
+  }
+  const id = normalizeazaNume(s);
+  return numeValid(id) ? await store.get('user:' + id, { type: 'json' }) : null;
+}
 const egal = (a, b) => {
   a = String(a); b = String(b);
   let d = a.length ^ b.length;
@@ -85,7 +107,7 @@ async function verifica(u, secret, camp, iter) {
 }
 
 // Un singur punct de intrare: GET/PUT pentru progres, POST {actiune} pentru restul.
-export async function cont({ metoda, body, token, store, iter = ITERATII }) {
+export async function cont({ metoda, body, token, store, iter = ITERATII, iterEmail = ITERATII_EMAIL }) {
   const b = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
   const auth = () => dinToken(store, token);
   const neautorizat = raspuns(401, { eroare: 'Nu ești conectat. Intră din nou în cont.' });
@@ -98,7 +120,7 @@ export async function cont({ metoda, body, token, store, iter = ITERATII }) {
       await store.setJSON(a.k, a.s);
     }
     const d = await store.get('date:' + a.u.id, { type: 'json' });
-    return raspuns(200, { nume: a.u.nume, date: d ? d.date : null });
+    return raspuns(200, { nume: a.u.nume, areEmail: !!a.u.eh, date: d ? d.date : null });
   }
 
   if (metoda === 'PUT') {
@@ -121,38 +143,64 @@ export async function cont({ metoda, body, token, store, iter = ITERATII }) {
       if (!numeValid(id)) return raspuns(400, { eroare: 'Numele trebuie să aibă 3–24 de caractere: litere fără diacritice, cifre, punct, minus sau _ (fără spații).' });
       if (!parolaValida(b.parola)) return raspuns(400, { eroare: 'Parola trebuie să aibă cel puțin 8 caractere.' });
       if (await store.get('user:' + id, { type: 'json' })) return raspuns(409, { eroare: 'Numele ăsta e deja luat. Alege altul.' });
+      const em = normalizeazaEmail(b.email);
+      if (em && !emailValid(em)) return raspuns(400, { eroare: MESAJ_EMAIL });
+      const eh = em ? await amprentaEmail(em, iterEmail) : '';
+      if (eh && await store.get('email:' + eh, { type: 'json' })) return raspuns(409, { eroare: 'Emailul ăsta are deja un cont. Intră cu el sau apasă „Am uitat parola”.' });
       const u = { id, uid: b64(aleator(12)), nume: String(b.nume).trim(), ver: 1, creat: Date.now(), gresite: 0, blocatPana: 0 };
+      if (eh) u.eh = eh;
       await seteazaParola(u, b.parola, iter);
       const cheie = await seteazaCheie(u, iter);
       await store.setJSON('user:' + id, u);
-      return raspuns(200, { nume: u.nume, ...(await sesiuneNoua(store, u, tine)), cheie });
+      if (eh) await store.setJSON('email:' + eh, { id });
+      return raspuns(200, { nume: u.nume, areEmail: !!eh, ...(await sesiuneNoua(store, u, tine)), cheie });
     }
 
     case 'conectare': {
-      const u = numeValid(id) ? await store.get('user:' + id, { type: 'json' }) : null;
+      const u = await gaseste(store, b.nume, iterEmail);
       if (blocat(u)) return raspuns(429, { eroare: MESAJ_BLOCAT });
       if (!(await verifica(u, b.parola, 'parola', iter))) {
         if (u) await greseala(store, u);
-        return raspuns(401, { eroare: 'Numele sau parola nu sunt corecte.' });
+        return raspuns(401, { eroare: 'Numele (sau emailul) ori parola nu sunt corecte.' });
       }
       await reuseste(store, u);
-      return raspuns(200, { nume: u.nume, ...(await sesiuneNoua(store, u, tine)) });
+      return raspuns(200, { nume: u.nume, areEmail: !!u.eh, ...(await sesiuneNoua(store, u, tine)) });
     }
 
     case 'recuperare': {
       if (!parolaValida(b.parola)) return raspuns(400, { eroare: 'Parola nouă trebuie să aibă cel puțin 8 caractere.' });
-      const u = numeValid(id) ? await store.get('user:' + id, { type: 'json' }) : null;
+      const u = await gaseste(store, b.nume, iterEmail);
       if (blocat(u)) return raspuns(429, { eroare: MESAJ_BLOCAT });
       const ch = cheieCurata(b.cheie);
       if (!(await verifica(u, ch || '-', 'cheie', iter)) || !ch) {
         if (u) await greseala(store, u);
-        return raspuns(401, { eroare: 'Numele sau cheia de recuperare nu sunt corecte.' });
+        return raspuns(401, { eroare: 'Numele (sau emailul) ori cheia de recuperare nu sunt corecte.' });
       }
       await seteazaParola(u, b.parola, iter);
       const cheie = await seteazaCheie(u, iter); // cheia folosită nu mai merge; primești alta
       u.ver += 1; u.gresite = 0; u.blocatPana = 0; // te scoate din cont de pe celelalte dispozitive
-      await store.setJSON('user:' + id, u);
-      return raspuns(200, { nume: u.nume, ...(await sesiuneNoua(store, u, tine)), cheie });
+      await store.setJSON('user:' + u.id, u);
+      return raspuns(200, { nume: u.nume, areEmail: !!u.eh, ...(await sesiuneNoua(store, u, tine)), cheie });
+    }
+
+    case 'email': { // pune, schimbă sau scoate emailul cu care poți intra (cere parola)
+      const a = await auth();
+      if (!a) return neautorizat;
+      const u = a.u;
+      const em = normalizeazaEmail(b.email);
+      if (em && !emailValid(em)) return raspuns(400, { eroare: MESAJ_EMAIL });
+      if (blocat(u)) return raspuns(429, { eroare: MESAJ_BLOCAT });
+      if (!(await verifica(u, b.parola, 'parola', iter))) { await greseala(store, u); return raspuns(401, { eroare: 'Parola nu e corectă.' }); }
+      const eh = em ? await amprentaEmail(em, iterEmail) : '';
+      if (eh) {
+        const x = await store.get('email:' + eh, { type: 'json' });
+        if (x && x.id !== u.id) return raspuns(409, { eroare: 'Emailul ăsta e deja folosit la alt cont.' });
+      }
+      if (u.eh && u.eh !== eh) await store.delete('email:' + u.eh);
+      if (eh) { u.eh = eh; await store.setJSON('email:' + eh, { id: u.id }); } else delete u.eh;
+      u.gresite = 0; u.blocatPana = 0;
+      await store.setJSON('user:' + u.id, u);
+      return raspuns(200, { areEmail: !!eh });
     }
 
     case 'parola': {
@@ -194,6 +242,7 @@ export async function cont({ metoda, body, token, store, iter = ITERATII }) {
       if (blocat(u)) return raspuns(429, { eroare: MESAJ_BLOCAT });
       if (!(await verifica(u, b.parola, 'parola', iter))) { await greseala(store, u); return raspuns(401, { eroare: 'Parola nu e corectă.' }); }
       await store.delete('date:' + u.id);
+      if (u.eh) await store.delete('email:' + u.eh);
       await store.delete('user:' + u.id);
       await store.delete(a.k);
       return raspuns(200, { ok: true });
