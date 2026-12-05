@@ -26,7 +26,26 @@ Site-ul are trei părți:
 | `netlify/functions/vizita.mjs` | Serverul care numără vizitele (anonim) și ți le arată ție, la adresa `/api/vizita`. Are limită de cereri. |
 | `netlify/lib/statistici.mjs` | Logica numărătorii: doar un număr pe zi. |
 | `public/statistici.html` | Pagina ta cu statistici. Se deschide cu `COD_ADMIN`. |
+| `public/robots.txt`, `public/sitemap.xml` | Îi spun lui Google ce să citească de pe site (vezi „Cum te găsește Google”). |
+| `public/favicon.svg`, `public/apple-touch-icon.png` | Iconița site-ului: în tab, în rezultatele Google și pe ecranul telefonului. |
+| `public/og.png` | Imaginea care apare când cineva trimite linkul pe WhatsApp, Instagram sau Facebook. |
 | `netlify.toml`, `package.json` | Setări pentru Netlify. Nu le schimba. |
+
+## Cum te găsește Google
+
+Pe site sunt deja: titlul și descrierea pentru Google, codul de verificare pentru Google Search Console, harta site-ului (`sitemap.xml`), `robots.txt`, iconița și imaginea pentru linkuri. Search Console nu pune nimic pe site (nici cookie-uri, nici urmărire): îți arată doar ce caută oamenii pe Google când găsesc site-ul.
+
+După ce urci fișierele și se termină publicarea pe Netlify:
+
+1. Intră pe https://search.google.com/search-console și alege proprietatea `https://exersare-bac.netlify.app/`.
+2. Dacă îți cere confirmarea, deschide **Etichetă HTML** și apasă **VERIFICAȚI**. Nu scoate eticheta `google-site-verification` din `index.html`, altfel Google te scoate din proprietate.
+3. În meniul din stânga, la **Sitemapuri**, scrie `sitemap.xml` și apasă **Trimite**.
+4. Sus, în bara de căutare, lipește `https://exersare-bac.netlify.app/`, apoi apasă **Solicită indexarea**.
+5. Așteaptă câteva zile. Ca să vezi dacă Google știe de site, caută pe Google `site:exersare-bac.netlify.app`.
+
+Ce ajută cel mai mult de aici încolo: linkuri spre site din alte locuri (story pe Instagram cu cardul din „Progresul meu”, grupuri de Bac, profesorul de română).
+
+**În fiecare an**, odată cu `dataBac`, schimbă anul din titlul paginii (`<title>` și `og:title` din `index.html`) și data din `sitemap.xml`. Imaginea `og.png` are scrise numărul de lecții, grile și subiecte; dacă adaugi multe, cere să fie refăcută.
 
 ## Cum funcționează conturile
 
@@ -222,6 +241,8 @@ Apasă **Commit changes**. Netlify pune singur noua versiune online în ~1 minut
 | Un elev și-a pierdut și parola, și cheia | Contul nu poate fi recuperat. Poate face altul. Dacă vrea să dispară cel vechi, îl ștergi tu din Blobs (vezi „Cum funcționează conturile”). |
 
 ## Ce e nou în această versiune
+
+- **Pregătit pentru Google:** titlu nou („Bac Română 2027: grile, subiecte și lecții gratuite”), codul de verificare pentru Search Console, harta site-ului, `robots.txt`, iconiță și imagine pentru linkurile trimise pe WhatsApp sau Instagram (vezi „Cum te găsește Google”).
 
 - **Toate lecțiile pentru Subiectul I și al II-lea**, după modelul oficial pentru Bac 2027. Sunt acum 11 lecții. Cele noi:
   - **Versificația:** strofă, rimă, măsură, ritm, vers liber;
